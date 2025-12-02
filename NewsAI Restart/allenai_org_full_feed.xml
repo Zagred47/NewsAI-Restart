@@ -1,0 +1,1108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0"><channel><title>AllenAI Blog – Full Content Feed</title><link>https://allenai.org/blog</link><description>Feed completo generato automaticamente</description><lastBuildDate>Sun, 30 Nov 2025 08:12:45 GMT</lastBuildDate><item><title>SamudrACE: Highly efficient coupled global climate modeling with the Ai2 climate emulator   | Ai2</title><link>https://allenai.org/blog/samudrace</link><guid>https://allenai.org/blog/samudrace</guid><pubDate>Sun, 30 Nov 2025 08:12:45 GMT</pubDate><description>&lt;![CDATA[October 16, 2025
+
+James Duncan, Oliver Watt-Meyer, and Chris Bretherton - Ai2
+
+What if we could explore countless climate futures in the time it currently takes to simulate one?
+
+Understanding and predicting climate change is a critical scientific challenge of our time. For decades, scientists have relied on complex, physics-based global climate models (GCMs)— sophisticated computer simulations that serve as our crystal ball for Earth’s ever-changing conditions. These models are foundational to climate science, but they have a significant limitation: they’re incredibly slow. Running a single 100-year projection can take weeks on a supercomputer, and researchers need to run hundreds to fully explore the range of possible outcomes.
+
+At Ai2, we're working to overcome this barrier by building AI-powered emulators—systems that learn to mimic GCMs but run orders of magnitude faster.
+
+Our latest breakthrough is SamudrACE , a fast and accurate AI emulator that – for the first time – couples 3D models of both the ocean and the atmosphere, giving it a deep understanding of global Earth system interactions. Developed in partnership with our colleagues at NYU, Princeton, M2LInES , and NOAA’s Geophysical Fluid Dynamics Laboratory (GFDL), SamudrACE can simulate 1,500 years of global climate in a single day running on an NVIDIA H100 GPU.
+
+The coupling challenge
+
+The Earth's climate is an interconnected system, dominated by the exchange of energy between the atmosphere and the ocean. This interplay gives rise to critical climate phenomena like the El Niño-Southern Oscillation (ENSO), a natural pattern of warming and cooling in the Pacific Ocean that influences weather around the world. ENSO affects everything from California droughts to Australian bushfires, making it a key factor in seasonal prediction.
+
+While previous AI emulators have shown promise in speeding up atmospheric or oceanic simulations individually, they’ve struggled to capture the emergent behavior that arises only when the two systems are realistically coupled. Think of it like a weather app that only shows air temperature—useful, but missing crucial context. Without this coupling, an emulator can't fully represent the dynamics of our climate.
+
+SamudrACE’s breakthrough is its success in creating a stable, realistic, and fully coupled atmosphere-ocean system.
+
+Multiple components, one system
+
+SamudrACE is not a single monolithic model. Instead, it follows the same successful paradigm as traditional GCMs by using separate, specialized components that communicate through a "coupler." We built it by linking two existing state-of-the-art emulators:
+
+ACE2 , an emulator for the atmosphere and land surface, developed by our Climate Modeling team
+
+Samudra , an emulator for the ocean developed by collaborators at M2LInES and extended by the Climate Modeling team to prognose sea ice
+
+In our framework, ACE2 r simulates the atmosphere in 6-hour increments. Relevant information, like the surface fluxes of heat and moisture, is averaged over a 5-day period. This averaged data is then passed to Samudra, which uses it – along with the current state of the ocean – as input to predict a single corresponding 5-day step.
+
+The system feeds the resulting ocean state, including sea surface temperature and sea ice cover, back into ACE2—-creating a continuous and stable feedback loop. This physics-informed coupling strategy allows SamudrACE to function as a fully integrated climate model emulator.
+
+The results: speed, stability, and realism
+
+Running on a single NVIDIA H100 GPU, SamudrACE can simulate 1,500 years of global climate in a single day. This represents a 3,750-fold reduction in energy usage compared to the traditional GFDL Climate Model v4 (CM4) simulation it was trained on, which requires thousands of CPU cores to achieve a much slower simulation rate of about 16 years per day.
+
+This speed doesn’t come at the cost of accuracy or stability. SamudrACE can generate centuries-long simulations with low time-average climate biases comparable to its uncoupled components and the original GCM.
+
+Most importantly, SamudrACE successfully simulates the complex, emergent patterns of a coupled climate system. Our research shows that it generates more realistic ENSO variability than a prior AI model (Figure 1). It also accurately captures ENSO’s influence on global precipitation patterns. Finally, it produces a stable – and highly accurate – seasonal cycle of sea ice extent in both the Arctic and Antarctic.
+
+Why this matters for climate science—and what’s next
+
+The ability to run fast, accurate, and coupled climate models unlocks new possibilities for researchers.
+
+With models like SamudrACE, scientists can run large ensembles of simulations to better quantify uncertainty and understand the full range of potential climate outcomes. It allows for the rapid exploration of different climate scenarios and "what-if" questions (e.g., “How would a major volcanic eruption affect global temperatures over the next decade?,” “What are the chances of multiple extreme El Niño events occurring within a short timeframe?”) that would be computationally prohibitive with traditional models.
+
+SamudrACE serves as a powerful proof-of-concept, demonstrating that data-driven models can emulate the most complex aspects of our climate system.
+
+To date, we have only trained SamudrACE on pre-industrial climate conditions. We do not expect this version of SamudrACE to generalize well to future climate states. To get a model that works well across a wider range of climates, we plan to train SamudrACE on CM4 simulations with carbon dioxide values up to quadruple the pre-industrial value. This new dataset will no doubt provide more exciting challenges and opportunities for further advancement of AI-driven coupled climate simulations.
+
+To learn more, see the SamudrACE paper here , and explore the repo on Hugging Face.
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>OlmoEarth: A new state-of-the-art Earth observation foundation model family  | Ai2</title><link>https://allenai.org/blog/olmoearth-models</link><guid>https://allenai.org/blog/olmoearth-models</guid><pubDate>Sun, 30 Nov 2025 08:12:42 GMT</pubDate><description>&lt;![CDATA[November 4, 2025
+
+Ai2
+
+OlmoEarth is a family of open foundation models built to make Earth AI practical, scalable, and performant for real-world applications. Pretrained on large volumes of multimodal Earth observation data, OlmoEarth excels at turning raw signals into operational intelligence and insights across space and time.
+
+OlmoEarth comes in four sizes, all with the same architecture and training approach:
+
+OlmoEarth-v1-Nano (~1.4M parameters) &amp; OlmoEarth-v1-Tiny (~6.2M)—for fast, cheap inference at scale
+
+OlmoEarth-v1-Base (~90M)—balanced accuracy and speed for most use cases
+
+OlmoEarth-v1-Large (~300M)—best performance on challenging tasks
+
+Beyond releasing our research, training, and evaluation stack as open artifacts, along with our technical report , we've embedded OlmoEarth in the OlmoEarth Platform —our solution that enables organizations to leverage our models for Earth observation and accelerate their missions without requiring deep AI or engineering expertise.
+
+We've extensively evaluated OlmoEarth on dozens of industry-standard research benchmarks and a diverse set of challenging, mission-critical, real-world applications including deforestation-cause alerting in the Amazon, global mangrove loss detection, wildfire risk assessment in North America, smallholder crop-type mapping in Sub-Saharan Africa, maritime detection on the high seas, and fine-grained ecosystem classification. Regardless of evaluation method – whether k-nearest neighbors (kNN), linear probing (LP), or supervised fine-tuning (SFT) – OlmoEarth delivers exceptionally high performance.
+
+OlmoEarth is industry-leading across scene and patch classification, semantic segmentation, object and change detection, and regression in both single-image and time-series domains. OlmoEarth outperforms many recent foundation models from industrial research labs – including Meta's DINOv3, IBM/NASA's Prithvi, and IBM's Terramind – as well as leading academic models like CROMA and Panopticon, and several of our previously-released geospatial models including Satlas and Galileo.
+
+We also compared OlmoEarth to Google DeepMind's AlphaEarth Foundations (AEF). AEF required a different analysis because Google released annualized embeddings, but not the model itself. When we compared the AEF and OlmoEarth embeddings using kNN on three tasks, we found OlmoEarth performed on par or better than AEF. However, once we fine-tuned OlmoEarth, it outperformed AEF substantially. This underscores the importance of a platform that makes fine-tuning and model customization as accessible as possible.
+
+OlmoEarth advances on existing methods for training and performing inference with Earth observation data. Our approach combines the scale and utility of self-supervised learning with the value of high-quality labeled data, eliminating the need to choose between approaches or maintain separate training pipelines.
+
+OlmoEarth is a standard vision transformer that processes multimodal time series of satellite images into a unified sequence of tokens. Each token corresponds to a portion of a satellite image, specifying the location and time of that portion along with the sensor type used to capture the image. The model can reason across space, time, and different data modalities simultaneously.
+
+OlmoEarth ingests monthly time series of images from a diverse set of satellite sensors, including optical imagery and radar. It also includes contextual maps like OpenStreetMap, land cover data, and tree canopy height directly into the training process.
+
+We train OlmoEarth by masking parts of a subset of the satellite images, hiding that information from the model. The model learns by using the other visible parts of the satellite images to predict those hidden portions. This self-supervision, combined with weakly supervised learning via map modalities, enables OlmoEarth to build robust general representations from large observational datasets.
+
+Our pretraining dataset consists of millions of samples – approximately 10 terabytes – from around the world, resampled to a uniform resolution of 10 meters per pixel. We use up to 12 monthly timestamps for multi-temporal data; however, many samples contain only a subset of the timesteps and modalities due to the complex and messy real-world data conditions. This flexibility means OlmoEarth can handle incomplete or irregular data with ease.
+
+OlmoEarth's state-of-the-art performance translates directly to practical benefits. We've already worked with a variety of partners on critical tasks:
+
+Agriculture and food security: OlmoEarth enables accurate crop-type mapping of smallholder farming in regions such as Sub-Saharan Africa, helping governments and organizations understand what's being grown, where, and when. This supports targeted agricultural interventions, enabling timely, data-driven decisions for improving food security.
+
+Fire risk assessment : OlmoEarth achieves the lowest error on live fuel moisture content estimates. Operational fire management tools can now approximate vegetation dryness more accurately, improving ignition-risk maps used for prescriptive controlled burns, evacuation planning, and pre-positioning of firefighting resources.
+
+Object and vessel detection : Better detection in both optical and radar domains reduces missed detections and false alarms, supporting maritime safety, fisheries enforcement, and coastal infrastructure monitoring.
+
+Land-cover and ecosystem mapping : High performance directly improves habitat protection and land-use planning. Conservation teams can prioritize limited field surveys in the highest-risk areas, while NGOs and governments can allocate restoration funds more confidently using more trustworthy maps.
+
+Because OlmoEarth is competitive with or better than much larger specialist models, organizations gain precision without requiring massive compute. This reduces inference costs, enables continual improvement, and lets teams re-run analyses frequently instead of relying on stale snapshots.
+
+Availability and what's next
+
+OlmoEarth was designed to be easily extensible for bespoke applications across a wide range of problems. It can be leveraged within the OlmoEarth Platform to build customized, highly performant models serving organizations across the entire lifecycle, from raw data acquisition through labeling, fine-tuning, and production deployment.
+
+To demonstrate this in action, we're releasing fine-tuned OlmoEarth models for real-world challenges such as mangrove classification, crop-type and cropland mapping, and forest-fire fuel classification. These were developed with organizations across multiple regions and are ready for adaptation to new areas.
+
+The next family of OlmoEarth foundation models, already in development and expected to be released next year, expands into new sectors like humanitarian response with support for weather data and additional modalities.
+
+We wish to express deep gratitude to our early collaborators who shared data, expertise, and time to make these models successful in real-world, mission-critical applications: Amazon Conservation , African Wildlife Foundation , CGIAR/International Food Policy Research Institute (IFPRI) , Global Mangrove Watch , Global Ecosystem Atlas , ITC University of Twente , NASA Jet Propulsion Laboratory (JPL) , and NASA Harvest . We're rapidly onboarding new organizations, focusing on problems that align with Ai2's mission—including food security, wildfire resilience, conservation, sustainability, and ecology and biodiversity.
+
+Sign up to get updates and partner access , and explore our Viewer to see samples of OlmoEarth model outputs.
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Introducing OlmoEarth Platform: Powerful open infrastructure for planetary insights  | Ai2</title><link>https://allenai.org/blog/olmoearth</link><guid>https://allenai.org/blog/olmoearth</guid><pubDate>Sun, 30 Nov 2025 08:12:39 GMT</pubDate><description>&lt;![CDATA[November 4, 2025
+
+Ai2
+
+Every second, we collect terabytes of data about our planet from satellites and sensors across the globe. These datasets hold answers to crucial questions: Where are forests disappearing? Which crops are failing? What might happen next week or next year?
+
+Until now, those insights have remained out of reach. Outside a handful of well-resourced AI labs, planetary data rarely informs decisions. Leveraging this data requires powerful models, specialized infrastructure, and data pipelines far more complex than standard NLP or computer vision workloads. There are many powerful models, but it can be a herculean effort to make effective use of them. Doing so requires integrating disparate and often proprietary tools for data, annotation management, and orchestration—gaps that dramatically slow development and introduce barriers to adoption.
+
+We set out to close these gaps, starting with a key insight: creating a high-performing model wasn't enough. To make Earth data useful to a broad audience, we needed to make it easy to use. So we built OlmoEarth Platform , an open, integrated, end-to-end solution that handles everything from data collection and labeling to training, inference, and deployment.
+
+At the core of the OlmoEarth Platform is OlmoEarth , our foundation model family. OlmoEarth was pretrained on millions of Earth observations (~10 terabytes of data), delivering industry-leading performance while remaining efficient and easy to fine-tune. Unlike traditional approaches that require training separate specialized models for each task – one for crop mapping, another for deforestation, and another for land use classification, among others – OlmoEarth excels across a wide and diverse range of Earth observation applications. This multi-task versatility means organizations can use a single foundation model and customize it for multiple use cases, dramatically reducing the resources and engineering expertise needed.
+
+Our evaluations demonstrate that OlmoEarth maintains strong performance across varied tasks without sacrificing accuracy. This capability is a fundamental advantage: Instead of managing many custom models, teams can build on one adaptable bedrock.
+
+Just as LLMs have opened new avenues for scientific research, our goal with OlmoEarth is to unlock Earth intelligence for discovery and action. That requires openness and collaboration. OlmoEarth Platform is designed to be flexible and extensible—a cornerstone the community can build upon together. We're actively onboarding organizations that will expand what's possible, making OlmoEarth Platform and our foundation models more powerful with each new application.
+
+"Better understanding agriculture at scale is indispensable to strengthening food security and agricultural sustainability. Ai2’s platform enables us to rapidly analyze vast volumes of Earth observation data, turning it into actionable insights for the farmers and decision-makers who need it most." — Inbal Becker-Reshef, Managing Director, Microsoft AI for Good Lab and Founder &amp; Co-Director, NASA Harvest
+
+OlmoEarth Studio –  available at no cost – is your workspace for building custom Earth intelligence AI models with your extended team and partners. It supports dataset creation, fine-tuning, and insights in one place, with built-in controls to manage quality and privacy.
+
+In Studio, you can upload your labeled data and imagery and create labeling tasks for annotators and reviewers. The platform helps you manage team members and coordinate across partners and regions, making it easier to stay aligned on large, distributed projects.
+
+Perhaps most valuable, Studio makes fine-tuning simple and fast. Navigate within the workspace to the model library, and – with just a few clicks – you can fine-tune our OlmoEarth foundation models, run inference, and seamlessly publish to OlmoEarth Viewer (learn more below). You also have the flexibility to configure model training settings yourself.
+
+Behind the scenes, Studio can handle imagery acquisition from sources such as Sentinel-1, Sentinel-2, Landsat, and others. Simply specify the imagery type, area of interest, and time range, and Studio will do the rest.
+
+Finally, Studio enables rapid iteration by letting you quickly review predictions, add labels, and retrain your model—all from a single, easy-to-use interface.
+
+OlmoEarth Viewer is our browser-based app that enables anyone to explore model-generated maps. The goal is to create decision-ready visuals for high-value cases – such as crop mapping, land-use classification, deforestation monitoring, and ecosystem baselines – that are clear to both technical and non-technical audiences.
+
+Here’s what you can do with OlmoEarth Viewer today:
+
+Compare against baseline maps using the side-by-side view, swipe bar, or transparency slider to quickly spot differences
+
+Scrub through time with a time slider to see how places change across dates (e.g., forest loss before versus after a fire, or seasonal crop cycles)
+
+Glanceable analytics show "what's in view" (class breakdowns like % cropland, % forest, and confidence levels), and update as you pan or zoom
+
+Publish safely from Studio through a guided review process that ensures quality and control. Draft your map, preview how it’ll appear, and then publish it with access settings that fit your needs (public, restricted link, or internal)
+
+OlmoEarth Run powers the large AI training, fine-tuning, inference, and dataset building jobs that underpin the OlmoEarth Platform—reliably, at scale, and in a way you can reproduce later.
+
+You submit a workflow, and OlmoEarth Run partitions it into many parallel tasks, with each step declaring the code to execute, the inputs/outputs it reads and writes, and the compute it needs (for example, CPU versus GPU).
+
+Run automatically dispatches tasks to worker nodes, handling scheduling and resource allocation so you can target specific hardware or cloud regions without being locked into a specific dev environment. Progress and errors are tracked at the task level, with automatic retries to ensure completion.
+
+OlmoEarth Platform provides APIs that integrate into your existing workflows, giving you programmatic control over the core steps of an Earth-intelligence project.
+
+Upload existing datasets. Use the API to import your ground-truth data – in common geospatial formats – so you can seed annotation or train a model inside the OlmoEarth Platform.
+
+Submit &amp; monitor inference jobs. Once you have a custom-trained model in OlmoEarth, use the API to run inference on chosen areas of interest and to trigger jobs from events in your own systems. You can also monitor job status programmatically.
+
+Download &amp; integrate predictions. Retrieve model outputs via the API and pipe them into your other tools and platforms for analysis and visualization.
+
+As part of the OlmoEarth release, we’re publishing tools, code, and documentation to help engineers, scientists, and researchers use our OlmoEarth foundation model family and train their own custom models.
+
+OlmoEarth Projects , a public GitHub repo, includes several example fine-tuned models developed with our partners, along with comprehensive guides to training models using OlmoEarth foundation models. These examples showcase OlmoEarth's breadth—demonstrating how a single pretrained model can be adapted to solve problems ranging from ecosystem monitoring to agricultural planning to disaster response.
+
+You can run these models entirely offline in your own environment and build new models on top of the OlmoEarth pretrained weights.
+
+Here’s what a standard project in OlmoEarth Platform looks like:
+
+Import or create labels. Use annotation metadata, image attachments, CSV bulk uploads, and auto-assignment to scale labeling with built-in quality control.
+
+Define &amp; scope. Pick your area of interest and dates (e.g., western Amazon, Jan 2022-Dec 2023).
+
+Fine-tune &amp; validate. Leverage an existing recipe or create a new one, adapt a foundation model to local conditions, then compare results to available satellite imagery and iterate as needed.
+
+Deploy. Publish explorable maps with access controls. Connect to serving APIs or use the download service.
+
+OlmoEarth Platform reflects a partner-led approach. By collaborating with leading organizations across forest management, wildfire resilience, food security, conservation, and ecological monitoring (to name a few), we've worked to address real pain points and streamline the path from raw data to decision-ready applications. Tools work best when they're built with the people and organizations who use them, which is why every feature reflects feedback from the field.
+
+To that end, OlmoEarth Platform is designed for frequent data refreshes on relatively modest budgets—a major goal of many organizations. Users begin with a question and area of interest – e.g., track mangrove loss along this coast – then assemble a label set and choose an OlmoEarth model aligned to their needs.
+
+Partners report quicker turnarounds and costs that make regular updates feasible. Because OlmoEarth handles diverse tasks well, organizations often start with one application and expand to others using the same foundation model—maximizing their investment in resources and building institutional knowledge.
+
+Working with NASA’s Jet Propulsion Laboratory (JPL) on wildfire risk , OlmoEarth learns from tens of thousands of field samples combined with radar and optical imagery to estimate live fuel moisture – a primary driver of ignition and spread – so planners can target prevention and response where risk is rising.
+
+In Nandi County, Kenya, the International Food Policy Research Institute (IFPRI) adapted a crop-mapping model informed by local field data to update county-wide maps far more frequently than the historic five-year cadence, helping officials anticipate challenges, target seeds and fertilizers, dispatch field experts, and strengthen food security strategies.
+
+For mangrove monitoring with Global Mangrove Watch (GMW) , where both accuracy and update cadence are crucial, the OlmoEarth Platform has matched or exceeded industry baselines while reducing annotation requirements, enabling more frequent global updates. Near-real-time loss events enable conservationists and governments to respond faster and plan restoration where it matters most.
+
+In the Amazon, our partnership with Amazon Conservation enables specialists to detect drivers of deforestation in near real-time, so enforcement and recovery can focus on the right places quickly.
+
+With the Group on Earth Observations’ Global Ecosystems Atlas team , OlmoEarth helps countries in developing national biodiversity strategic action plans that incorporate up-to-date ecosystem views, enabling them to set clear priorities, allocate resources, and track progress.
+
+Read more testimonials here and here .
+
+“The Global Ecosystem Atlas, powered by tools like OlmoEarth, is more than a map – it’s the knowledge infrastructure our planet needs to map, measure and manage ecosystems more effectively.” — Yana Gevorgyan, Director of the GEO Secretariat
+
+Available now in early access
+
+OlmoEarth Platform is now rolling out today.
+
+If you’re working in food security, wildfire resilience, or on sustainability and conservation initiatives, please get in touch. We aim to empower communities to protect lives, safeguard resources, build resilience against global challenges, and thrive in harmony with nature by delivering timely, accurate intelligence.
+
+“OlmoEarth underscores Ai2’s commitment to AI for the planet—a state-of-the-art platform and foundation model that dramatically lowers the barrier for organizations to map our changing world and quickly adapt, plan for, and respond to threats from wildfires to deforestation to food security challenges.” — Ai2 CEO Ali Farhadi
+
+With the OlmoEarth Platform, we’re delivering insights that are continuously updated, models that can be extended and adapted, and interfaces that anyone can use to drive impact on the ground. Join us on the journey—sign up for more information about the OlmoEarth Platform here , and explore the Viewer here .
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>olmOCR 2: Unit test rewards for document OCR  | Ai2</title><link>https://allenai.org/blog/olmocr-2</link><guid>https://allenai.org/blog/olmocr-2</guid><pubDate>Sun, 30 Nov 2025 08:12:35 GMT</pubDate><description>&lt;![CDATA[October 22, 2025
+
+Ai2
+
+PDFs are everywhere—research articles, government filings, textbooks, financial statements, historical archives. Turning them into trustworthy, structured text is foundational for search, analytics, accessibility, and downstream AI. Yet even strong OCR systems struggle with multi-column layouts, dense tables, math notation, and degraded scans. Teams often can't adapt models to their own document formats without brittle heuristics.
+
+olmOCR is our end-to-end vision-language approach to reading complex documents in a single pass. With each release, we've pushed reliability on these challenging cases. Getting there required training directly on what correctness looks like—not just scaling data or model size.
+
+Today we're releasing olmOCR 2 (olmOCR-2-7B-1025), achieving state-of-the-art performance for real-world OCR of English-language digitized print documents. olmOCR 2 scores 82.4 points on our olmOCR-Bench, delivering substantial improvements where OCR often fails.
+
+Just as important, we’re shipping a practical pipeline – including training code – so you can specialize the model to your specific documents. With a modest sample of your own pages, you can fine-tune and adapt olmOCR 2—no complicated post-processing steps required.
+
+How it works
+
+olmOCR 2 is built on Qwen2.5-VL-7B and fine-tuned on olmOCR-mix-1025, a dataset of 270,000 PDF pages with diverse properties—academic papers, historical scans, legal documents, brochures, and more. We’ve updated our dataset since our previous release to include 20,000 additional pages of difficult handwritten and typewritten documents.
+
+olmOCR 2 reads complex pages in a single pass. A vision encoder processes the page image, and a decoder generates structured text: Markdown for headings and document structure, HTML for tables, and LaTeX for math equations. This structure is produced directly rather than stitched together by post-hoc rules, so olmOCR 2 avoids many failure modes of multi-stage pipelines and adapts better to varied document types.
+
+For a deeper dive into olmOCR 2's design and architecture, see our initial olmOCR blog .
+
+Training with unit tests as verifiable rewards
+
+The core innovation in olmOCR 2 is training directly against verifiable correctness. We introduced evaluation as unit tests in olmOCR-Bench—deterministic verifiers that assert properties like "table structure preserved," "math faithfully transcribed," or "reading order consistent." The key insight: if a page can be checked programmatically for correctness, that same check can both supervise training and score evaluation.
+
+For olmOCR 2, we developed a synthetic document pipeline that generates training data with these verifiable properties built in:
+
+Sample real-world PDF pages with challenging content
+
+Use Claude Sonnet 4 to analyze layout and re-render pages as clean, semantic HTML
+
+Refine the HTML iteratively for visual fidelity to the original
+
+Derive exact markdown targets and automatically generate programmatic test cases from the HTML source
+
+This pipeline produced olmOCR-synthmix-1025: 2,186 PDF pages with 30,381 verifiable test cases at just $0.12 per page. Because we control the HTML source, transcription errors don't corrupt our training signal—we test against what we actually rendered, not what the model thought it saw.
+
+We apply Group Relative Policy Optimization (GRPO), a reinforcement learning algorithm, using pass/fail rewards from these unit tests. For each document, the model generates 28 completions during training. Completions that pass more unit tests receive higher rewards, teaching the model to produce faithful structured outputs rather than approximate guesses.
+
+The rewards combine:
+
+Primary: Pass/fail signals from unit tests (table structure, equation accuracy, reading order, etc.)
+
+Auxiliary: Clean termination (proper EOS tokens) and consistent metadata extraction
+
+Crucially, olmOCR-Bench uses the exact same unit test framework for evaluation. This means our training objective directly aligns with our benchmark. To be clear, we keep train and test splits clean and never train on olmOCR-Bench documents or test cases. The synthetic data simply helps us generate training data of a similar format to our benchmark evaluation.
+
+State-of-the-art performance
+
+On olmOCR-Bench, olmOCR 2 achieves 82.4 points—a nearly +4-point improvement over our previous release and one of the highest scores to date. olmOCR 2 outperforms both specialized tools like Marker (76.1) and MinerU (75.8) as well as general-purpose VLMs.
+
+olmOCR 2 delivers substantial gains where OCR traditionally struggles:
+
+82.3% on old math scans (up from 79.9%)
+
+84.9% on tables (up from 72.9%)
+
+83.7% on multi-column (up from 77.3%)
+
+Historical texts also show marked improvement. Earlier olmOCR versions struggled with the date in Abraham Lincoln's January 10, 1864 letter to Major General Hitchcock, consistently misreading Lincoln's handwriting. olmOCR 2 interprets it correctly.
+
+These gains come without sacrificing deployment flexibility. We ship an FP8 quantized model that achieves 3,400 output tokens/sec on a single H100 GPU—fast enough to process 10,000 pages for less than $2.
+
+Release details
+
+We're releasing the model weights for olmOCR 2 on Hugging Face – both FP8 and full precision – along with the datasets and code we used to train and fine-tune them. For easier experimentation and deployment, the model is also available through APIs on DeepInfra, Parasail (allenai/olmOCR-2-7B-1025 in the serverless catalog), and Cirrascale .
+
+olmOCR 2 represents a step toward OCR that is not only highly accurate, but fully reproducible and adaptable. Our olmOCR toolkit provides everything needed to process documents at scale, including production inference pipelines, utilities for automatically extracting and integrating PDF metadata to improve accuracy, batch processing tools, and fine-tuning scripts for adapting olmOCR to your document types.
+
+If your work depends on understanding documents – whether for accessibility, research, compliance, or discovery – this release will make your tech stack simpler and your results more trustworthy.
+
+Resources:
+
+Model: BF16 &amp; FP8
+
+Demo
+
+Dataset
+
+Paper
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>OLMoASR: A series of open speech recognition models  | Ai2</title><link>https://allenai.org/blog/olmoasr</link><guid>https://allenai.org/blog/olmoasr</guid><pubDate>Sun, 30 Nov 2025 08:12:32 GMT</pubDate><description>&lt;![CDATA[August 28, 2025
+
+Ai2
+
+We’re pleased to release OLMoASR, a family of completely open automatic speech recognition (ASR) models trained from scratch on a curated, large-scale dataset.
+
+Designed to match or surpass the performance of certain proprietary systems such as OpenAI’s Whisper, which has been widely used due to its strong in-the-wild performance, OLMoASR aims to advance the accessibility of zero-shot ASR.
+
+Many ASR models are trained on undisclosed data, making them unreproducible, challenging to analyze, and difficult to improve. By contrast, OLMoASR embraces openness. With a new 3-million-hour weakly supervised audio-text data pool and rigorous curation techniques, our OLMoASR family achieves competitive zero-shot performance—all with fully open weights, code, and training data.
+
+We trained six initial OLMoASR models:
+
+OLMoASR-tiny.en , a 39-million-parameter ASR model
+
+OLMoASR-base.en , a 74-million-parameter ASR model
+
+OLMoASR-small.en , a 244-million-parameter ASR model
+
+OLMoASR-medium.en , a 769-million-parameter ASR model
+
+OLMoASR-large.en-v1 , a 1.5-billion-parameter ASR model trained on 440,000 hours of audio
+
+OLMoASR-large.en-v2, a 1.5-billion-parameter ASR model trained on 680,000 hours of audio
+
+To assess OLMoASR’s robustness, we evaluated the models across 21 diverse test sets – 14 short-form and 7 long-form – none of which were seen during training. These include audiobooks, calls, meetings, lectures, and more, capturing a wide range of accents, speech categories, and durations.
+
+Evaluation results show our OLMoASR models match or exceed Whisper’s zero-shot performance across most scales:
+
+Compared to Whisper’s largest English-only ASR model, OLMoASR-medium.en reaches 12.8% WER (short-form) and 11.0% WER (long-form), on par with Whisper-medium.en’s 12.4% (short-form) and 10.5% (long-form) WER at the same parameter count.
+
+In terms of the largest-parameter-count model, OLMoASR-large.en-v1, trained on 440K hours of audio data (per epoch), achieves a 13.0% WER (short-form) compared to the 12.2% WER from Whisper-large-v1 (trained on 680K multilingual hours). Re-trained on an equal 680K hours (per epoch), OLMoASR-large.en-v2 shrinks the WER gap to around 0.4%.
+
+OLMoASR-tiny.en and OLMoASR-base.en approach the short-form WER – and surpass the long-form WER – of their similarly-sized Whisper counterparts. Meanwhile, OLMoASR-small.en roughly matches Whisper-small.en on short-form and long-form WER.
+
+These results showcase OLMoASR’s efficiency and robustness even at smaller scales.
+
+Recent open ASR models like OWSM, Distil-Whisper, and NVIDIA’s Parakeet and Canary have pushed the field forward, but they fall short in either scale, curation quality, or transparency—or aren’t zero-shot. OLMoASR is a step-change. Not only are the models trained on data of Whisper-like scale, but the entire training pipeline – including filtering heuristics and evaluation code – is open-source.
+
+Our guiding insight is this: data quality is as important as scale . We start with OLMoASR-Pool , a massive collection of 3M hours of English audio and 17M transcripts collected from the public web. Then, using a multi-stage filtering pipeline involving audio-text language alignment, text-based heuristics, and fuzzy deduplication, we distill this pool into OLMoASR-Mix , a curated 1M-hour dataset of high-quality audio-text pairs.
+
+This data-first approach allows us to isolate the effects of data quality on generalization without confounding factors. Architecture, tokenizer, and training recipes are held constant across experiments, allowing us to precisely measure how curation impacts performance.
+
+Our main experiment shows that quality data filtering yields significant gains across all scales, underscoring the importance of dataset curation. OLMoASR prioritizes quality over raw quantity, utilizing text-based heuristics to generate a dataset for strong robustness and zero-shot generalization.
+
+Starting with OLMoASR-Pool, we apply a series of filters:
+
+Audio-text language alignment to remove language-mismatched pairs
+
+Deletion of upper-case transcripts and transcripts with repeating lines , targeting noisy machine-generated transcripts
+
+Discarding transcripts or segments based on the WER relative to its automatically-generated counterpart to eliminate unfaithful or poorly-aligned transcripts
+
+Our strategy is simple but effective. We demonstrate this through rigorous experiments at each filtering step to assess the larger impact of the individual steps.
+
+Unlike proprietary systems, everything underpinning OLMoASR is open. This includes:
+
+The OLMoASR-Pool and OLMoASR-Mix datasets
+
+The data processing and filtering code used for data curation
+
+The model weights and training pipeline
+
+The evaluation code and benchmark scripts
+
+We believe this transparency is essential for the speech community to advance toward truly robust and generalizable ASR systems. By opening every layer of the stack, OLMoASR allows researchers to ask new questions, reproduce results, and push the broader field forward.
+
+OLMoASR isn’t just a new series of models—it’s a platform for open research into the role of data in speech recognition. And with everything released – from models to metrics – it’s ready for you to build on.
+
+Try out OLMoASR on the Ai2 Playground ! Just click the audio icon in the chat box to speak with OLMo.
+
+Check out OLMoASR-Pool or the OLMoASR models on HuggingFace.
+
+Want to peruse the code? Visit the OLMoASR GitHub repository .
+
+Want a more in-depth breakdown of OLMoASR? Read our technical report .
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Olmo 3: Charting a path through the model flow to lead open-source AI   | Ai2</title><link>https://allenai.org/blog/olmo3</link><guid>https://allenai.org/blog/olmo3</guid><pubDate>Sun, 30 Nov 2025 08:12:29 GMT</pubDate><description>&lt;![CDATA[November 20, 2025
+
+Ai2
+
+Language models are often treated as snapshots—brief captures of a long and carefully curated development process. But sharing only the end result obscures the rich context needed to modify, adapt, and extend a model's capabilities. Many meaningful adjustments require integrating domain-specific knowledge deep within the development pipeline, not merely at the final stage. To truly advance open AI development and research, the entire model flow – not just its endpoint – should be accessible and customizable. The model flow is the full lifecycle of an LM: every stage, checkpoint, dataset, and dependency required to create and modify it. By exposing this complete process, the goal is to engender greater trust and enable more effective adaptation, collaboration, and innovation.
+
+With today's release of Olmo 3 , we're empowering the open source community with not only state-of-the-art open models, but the entire model flow and full traceability back to training data.
+
+At its center is Olmo 3-Think (32B) , the best fully open 32B-scale thinking model that for the first time lets you inspect intermediate reasoning traces and trace those behaviors back to the data and training decisions that produced them. Olmo 3 is a family of compact, dense models at 7 billion and 32 billion parameters that can run on everything from laptops to research clusters.
+
+Olmo 3-Base (7B, 32B) is our most powerful base model yet. When evaluated on our expanded, diverse evaluation suite, Olmo 3-Base delivers the strongest performance among fully open base models – where training data, code, and weights are all publicly available, like Stanford's Marin and Swiss AI's Apertus – and achieves competitive performance with some of the best open-weights base models of comparable size and architecture, including Qwen 2.5 and Gemma 3. Achieving strong results in programming, reading comprehension, and math problem solving, Olmo 3-Base maintains performance at extended context lengths (~up to 65K tokens)—providing a versatile foundation for continued pretraining, targeted fine-tuning, and reinforcement learning and making it easy to build in specialized capabilities like reasoning, tool use (function calling), and instruction following through post-training.
+
+Olmo 3-Think (7B, 32B) is our flagship post-trained reasoning set built on Olmo 3-Base. At a time when few organizations are releasing truly open models at this scale, Olmo 3-Think (32B) serves as a workhorse for RL research, long-horizon reasoning, and other advanced experiments that require substantial compute. On our suite of reasoning benchmarks (discussed below), it's the strongest fully open thinking model we're aware of, narrowing the gap to the best open-weight models of similar scale – such as Qwen 3 32B – while training on roughly 6x fewer tokens. Olmo 3-Think (7B) brings the same design and training approach to an even more efficient form factor, surfacing intermediate thinking steps for complex prompts while making open, inspectable reasoning accessible on more modest hardware.
+
+Olmo 3-Instruct (7B) is a chat and quick-response focused post-train of Olmo 3-Base that handles multi-turn, instruction-following, tool use, and more. In our evaluations, it matches or outperforms open-weight models including Qwen 2.5, Gemma 3, and Llama 3.1, and narrows the gap with Qwen 3 model families at a similar scale—delivering a strong, fully open alternative for high-quality conversational and tool-using agents.
+
+Olmo 3-RL Zero (7B) , is a fully open reinforcement learning pathway built on Olmo 3-Base, designed to bootstrap complex reasoning behaviors and enable clear benchmarking of RL algorithms. We release four series of checkpoints from domain-focused training on math, code, instruction following, and general chat, enabling careful study of reinforcement learning with verifiable rewards (RLVR).
+
+Instead of a single set of frozen weights, Olmo 3 offers multiple, fully documented paths through development: the Instruct path for everyday chat and tool use, the RL Zero path for RL experimentation from base models, and the Think/reasoning path for models that leverage inference-time scaling to unlock complex reasoning and agentic behaviors. Each path is a concrete example of how to shape behavior from the same base model, and you’re free to fork or remix them—start with Olmo 3-Base, explore your own supervised fine-tuning (SFT) or direct preference optimization (DPO) recipe for instruct-style use cases, or plug in a new RL objective to probe different tradeoffs. The flow itself becomes a rich, reusable object—not just a record of how we built Olmo 3, but a scaffold for how you can build your own systems.
+
+Explore the Model Flow
+
+Click on any stage to learn more about it and download artifacts.
+
+The Olmo 3 checkpoints we're releasing represent our initial paths targeting our goals around reasoning, tool use, and general capabilities – we have exciting plans for other ways to leverage Olmo 3-Base 32B. But because we're releasing the entire flow, you can intervene at any point: swap in domain-specific data during mid-training, adjust post-training for your use case, or build on an earlier checkpoint that better suits your needs.
+
+As with Olmo and Olmo 2, we’re releasing all components of the Olmo 3 flow – data, code, model weights, and checkpoints – under permissive open source licenses.
+
+Try Olmo 3 on the Ai2 Playground | Use Olmo 3 via OpenRouter | Download the models &amp; data | Read the report
+
+We run the Olmo 3 checkpoints through a broad, updated benchmark suite, grouping dozens of industry-standard tasks (plus a few new ones we introduce) into several capability clusters. Together, the clustered suite and these held-out tasks give us a capability profile of Olmo 3—a clear picture of how well it solves math problems, codes, uses tools, answers general-knowledge questions, and more.
+
+At a high level, the Olmo 3 family delivers the strongest fully open base and thinking models we’re aware of. Olmo 3-Base 32B outperforms other fully open base models, and Olmo 3-Think 32B emerges as the strongest fully open thinking model.
+
+Our results were made possible by rigorous data curation at every stage of training, a carefully designed training recipe for each model, and a set of new algorithmic and infrastructure advances across data processing, training, and reinforcement learning. We also introduce an enhanced reinforcement learning framework that guides the development of our models and is particularly essential for our thinking models. To design the training recipe and coordinate targeted improvements across a wide range of capabilities at each stage of the model training pipeline, our development framework balances distributed innovation with centralized evaluation.
+
+Olmo 3-Base, with a training pipeline that first focuses on broad coverage over diverse text, code, and math, then concentrates on harder distributions to sharpen programming, quantitative reasoning, and reading comprehension, is clearly the strongest set of fully open base models in our evaluations. It’s also arguably the best 32B model in the entire ecosystem of models with open weights, performing impressively in programming, reading comprehension, math problem solving, and long-context benchmarks like RULER, which tests information retrieval from lengthy texts. Olmo 3-Base (7B) and Olmo 3-Base (32) maintain quality at extended context lengths and integrate cleanly with RL workflows, providing a robust foundation for continued pretraining and post-training.
+
+★ indicates an Olmo win among this subset. ▲ indicates Olmo is within 2.0 points of the best score. See our report for more comparisons.
+
+Olmo 3-Think, which turns the Base into a reasoning model by training on multi-step problems spanning math, code, and general problem solving, then running the thinking SFT → thinking DPO → RLVR model flow to elicit high-quality reasoning traces, competes with or exceeds several open-weight reasoning models of similar sizes. On math benchmarks, Olmo 3-Think (7B) matches Qwen 3 8B on MATH and comes within a few points on AIME 2024 and 2025, and also leads all comparison models on HumanEvalPlus for coding—performing strongly on MBPP and LiveCodeBench to demonstrate particular strength in code-intensive reasoning. On broader reasoning tasks like BigBench Hard and AGI Eval English, Olmo 3-Think (7B) remains competitive with Qwen 3 8B reasoning and Qwen 3 VL 8B Thinker while staying fully open and slightly smaller.
+
+For the 32B model, Olmo 3-Think scales these trends up and becomes one of the strongest fully open reasoning models in its class. Olmo 3-Think (32B) either wins or sits within roughly two points of the best open-weight model on MATH, OMEGA, BigBenchHard, HumanEvalPlus, PopQA, and IFEval. It ties Qwen 3 VL 32B Thinking for the top score on the OMEGA suite while staying clearly ahead of Gemma 3 27B Instruct and competitive with DeepSeek R1 Distill 32B on math and reasoning. On broader knowledge and QA, Olmo 3-Think (32B) is effectively neck-and-neck with the Qwen 3 models on PopQA. And in instruction following, Olmo 3-Think (32B) tops this subset on IFEval and remains solid on IFBench and AlpacaEval 2 LC—offering a strong default for reasoning workloads at the 32B scale.
+
+★ indicates an Olmo win among this subset. ▲ indicates Olmo is within 2.0 points of the best score. See our report for more comparisons.
+
+Olmo 3-Instruct , which produces shorter sequences than the corresponding Olmo 3-Think models to improve inference efficiency and is designed to focus on general chat, tool use, and synthetic data generation, outperforms comparably-sized open-weight models. Olmo 3-Instruct ties or surpasses Qwen 2.5, Gemma 3, and Llama 3.1 in our evaluations, and competes with the Qwen 3 family at similar scale, delivering strong function calling performance and instruction-following capabilities in a fully open 7B model.
+
+Results are the average of three runs. ★ indicates an Olmo win among this subset. ▲ indicates Olmo is within 2.0 points of the best score. See our report for more comparisons.
+
+Olmo 3 uses a decoder-only transformer architecture and multi-stage training pipeline. Pretraining runs in three stages—an initial large-scale training run that builds broad capabilities; a mid-training phase that focuses on harder material like math, code, and reading comprehension; and a final long-context extension stage that trains the model on very long documents. Together with architectural enhancements, this yields a more capable, efficient base for the Olmo 3 family.
+
+Post-training then specializes the pretrained model for different use cases. Building on Olmo 2, each pathway follows a three-stage recipe – SFT, preference tuning with DPO, and RLVR – but in Olmo 3, we expose this as a fully documented model flow with complete customization over each training stage and dataset mix.
+
+Instead of releasing only the final weights, we provide checkpoints from each major training milestone: the base pretrained model, the mid-trained model after targeted skill enhancement, the long-context-extended version, plus post-training checkpoints for the Olmo 3-Think, Olmo 3-Instruct, and Olmo 3-RL Zero flows. You can study how capabilities emerge over time, run ablations on specific stages, and fork the model at whatever point best fits your data, compute, and goals.
+
+Compared to Olmo 2, we scaled data collection and significantly strengthened our dataset curation methods. Continuing our commitment to full transparency, we’re releasing several new, higher-quality datasets that cover every stage of base model training and post-training—from initial learning to specialized skills like complex reasoning and long-context understanding. This means anyone can see exactly what data shaped the model’s capabilities, reproduce our results, and reuse these datasets to train their own AI systems.
+
+Olmo 3 is pretrained on Dolma 3 , a new ~9.3-trillion-token corpus drawn from web pages, science PDFs processed with olmOCR , codebases, math problems and solutions, and encyclopedic text. From this pool, we construct Dolma 3 Mix , a 5.9-trillion-token (~6T) pretraining mix with a higher proportion of coding and mathematical data than earlier Dolma releases, plus much stronger decontamination via extensive deduplication, quality filtering, and careful control over data mixing. We follow established web standards in collecting training data and don’t collect from sites that explicitly disallow it, including paywalled content.
+
+On top of this, we introduce two Dolma 3-based mixes for later stages of base model training. Dolma 3 Dolmino is our mid-training mix: 100B training tokens sampled from a ~2.2T-token pool of high-quality math, science, code, instruction-following, and reading-comprehension data, including reasoning traces that also enable RL directly on the base model. Dolma 3 Longmino is our long-context mix: ~50B training tokens drawn from a 639B-token pool of long documents combined with mid-training data to teach Olmo 3 to track information over very long inputs (like reports, logs, and multi-chapter documents).
+
+We also introduce Dolci , a new post-training data suite tailored specifically for reasoning, tool use, and instruction following. Dolci provides separate mixes for each stage of post-training: SFT, DPO, and RLVR. For SFT, Dolci aggregates state-of-the-art datasets that advance step-by-step reasoning, tool use, and high-quality conversational behavior; for DPO, it supplies high-quality contrastive preference data; and for RL, it includes hard, diverse prompts across math, coding, instruction following, and general chat.
+
+Together, Dolma 3 and Dolci give Olmo 3 a fully open data curriculum from first token to final post-trained checkpoint.
+
+We pretrained Olmo 3 on a cluster of up to 1,024 H100 GPUs; we achieved training throughput of 7.7K tokens per device per second for Olmo 3-Base (7B). We mid-trained on 128 H100 GPUs, and post-trained on a set of 256 H100s.
+
+For Olmo 3, building on the work we did for Olmo 2, we were able to significantly improve the efficiency of our post-training code. By moving SFT from Open Instruct (our post-training codebase, prioritizing flexibility) to Olmo Core (our pretraining codebase, designed to maximize efficiency), we increased throughput (tokens/second) by 8x. Similarly, by incorporating in-flight weight updates , continuous batching , and a lot of threading improvements, we made our RL training 4x more efficient—resulting in training runs that are significantly cheaper and faster.
+
+A note on our 32B models: We believe 32B sits in a sweet spot for research and tinkering. 32B models are big enough to support strong, competitive performance, but still small enough that a wide audience can fine-tune and deploy them on accessible hardware.
+
+For more details, including ablations, please read our technical report .
+
+A core goal of Olmo 3 is not just to open the model flow, but to make it actionable for people who want to understand and improve model behavior. Olmo 3 integrates with OlmoTrace , our tool for tracing model outputs back to training data in real time.
+
+For example, in the Ai2 Playground, you can ask Olmo 3-Think (32B) to answer a general-knowledge question, then use OlmoTrace to inspect where and how the model may have learned to generate parts of its response. This closes the gap between training data and model behavior: you can see not only what the model is doing, but why—and adjust data or training decisions accordingly.
+
+To further promote transparency and explainability, we’re making every training and fine-tuning dataset available for download, all under a permissive license that allows for custom deployment and reuse. The datasets come in a range of mixes to accommodate different storage and hardware constraints, from several billion tokens all the way up to 6 trillion.
+
+Our new tooling for data processing allows you to de-contaminate, tokenize, and de-duplicate data in the same way we did for Olmo 3’s corpora. All the tooling is open source, enabling you to replicate our training curves or run controlled ablations across data mixes and objectives.
+
+Our Olmo utilities and software cover the whole development cycle:
+
+Olmo-core is a state-of-the-art framework for distributed model training.
+
+Open Instruct is our post-training pipeline.
+
+datamap-rs is a pure-Rust toolkit for large-scale cleaning.
+
+duplodocus for ultra-efficient fuzzy de-duplication.
+
+OLMES is a toolkit for reproducible evals. It includes our brand-new eval collection OlmoBaseEval , which we used for Olmo 3 base model development.
+
+decon removes test sets from training data.
+
+Importantly, our tooling allows you to instrument complex tasks and analyze intermediate traces to understand where the models succeed—or struggle. Because the Olmo 3 data recipes, training pipeline, and checkpoints are open, independent teams can connect model behavior back to measurable properties.
+
+Together, the Olmo 3 family makes it easier to build trustworthy features quickly, whether for research, education, or applications. By making every development step available and inspectable, we're enabling entirely new categories of research. You can run experiments on any training phase, understand exactly how different techniques contribute to model capabilities, and build on our work at whatever stage makes sense for your project.
+
+For scientists, the fully open flow exposes the model’s inner workings, so you can instrument experiments across coding, reasoning, RL, and tool use.
+
+If you care about AI you can study, audit, and improve, Olmo 3 is for you. Try the demos in the Ai2 Playground, explore the documentation, and build on the released weights and checkpoints. Then tell us what you discover—we invite the community to validate, critique, and extend our findings.
+
+True openness in AI isn't just about access—it's about trust, accountability, and shared progress. We believe the models shaping our future should be fully inspectable, not black boxes. Olmo 3 represents a different path: one where anyone can understand, verify, and build upon the AI systems that increasingly influence our world. This is what open-first means—not just releasing weights, but sharing the complete knowledge needed to advance AI responsibly: the flow.
+
+Try Olmo 3 on the Ai2 Playground | Use Olmo 3 via OpenRouter | Download the models &amp; data | Read the report
+
+Deep dive with Olmo lead researchers Hanna Hajishirzi and Noah Smith on how – and why – we built Olmo 3, and what comes next:
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Molmo  | Ai2</title><link>https://allenai.org/blog/molmo</link><guid>https://allenai.org/blog/molmo</guid><pubDate>Sun, 30 Nov 2025 08:12:26 GMT</pubDate><description>&lt;![CDATA[A family of open state-of-the-art multimodal AI models
+
+September 25, 2024
+
+Ai2
+
+Molmo is a family of open state-of-the-art multimodal AI models. Our most powerful model closes the gap between open and proprietary systems across a wide range of academic benchmarks as well as human evaluations. Our smaller models outperform models 10x their size.
+
+While current multimodal models interpret multimodal data and express it in natural language, their full potential remains untapped. Molmo goes beyond. By learning to point at what it perceives, Molmo enables rich interactions with physical and virtual worlds, empowering the next generation of applications capable of acting and interacting with their environments.
+
+Perception
+
+Action
+
+Today's most advanced multimodal models remain proprietary. Research efforts aimed at building vision-language models (VLMs) utilizing open data lag significantly behind this state-of-the-art. Recent stronger open-weights models rely heavily on synthetic data from proprietary VLMs to achieve good performance, effectively distilling these closed models into open ones. As a result, the community is still missing foundational knowledge about how to build performant VLMs from scratch.
+
+We present Molmo, a new family of state-of-the-art VLMs. Starting from pre-trained vision encoders and language-only LLMs, the entire remainder of our VLM pipeline – weights, code, data, and evaluations – is open and free from VLM distillation. Our key innovation is a new collection of datasets called PixMo that includes a novel highly-detailed image caption dataset collected entirely from human annotators using speech-based descriptions, and a diverse mixture of fine-tuning datasets that enable new capabilities. Notably, PixMo includes innovative 2D pointing data that enables Molmo to answer questions not just using natural language but also using non verbal cues. We believe this opens up important future directions for VLMs enabling agents to interact in virtual and physical worlds. The success of our approach relies on careful choices for the model architecture details, a well-tuned training pipeline, and most critically the quality of our newly collected datasets, all of which we have released.
+
+The best in class model within the Molmo family not only outperforms others in the class of open weight and data models, but also compares favorably against proprietary systems like GPT-4o, Claude 3.5 and Gemini 1.5. We have released all of our model weights, captioning and fine-tuning data, and source code for training, inference, and evaluation. Or, without downloading anything, it’s easy to try Molmo using our public demo showcasing the Molmo-7B-D model.
+
+Large VLMs are conventionally trained on billions of image text pairs sourced from the web. Such massive corpora tend to be extremely noisy, requiring models to separate signal from noise in their training process. Noisy text also leads to hallucinations in a model's output. We take a vastly different approach to sourcing data with an intense focus on data quality, and are able to train powerful models with less than 1M image text pairs, representing 3 orders of magnitude less data than many competitive approaches.
+
+The most critical ingredient to the success of the Molmo family of models is PixMo, Molmo's training data. Pixmo includes two broad categories of data: (1) dense captioning data for multimodal pre-training and (2) supervised fine-tuning data for enabling a wide array of user interactions, including behaviors like question answering, document reading, and pointing. Our primary constraint in the collection of this data is to avoid making use of existing VLMs, since we want to build a performant VLM from the ground-up, rather than by distillation of an existing system (note that we do make use of language-only LLMs, but we never pass images to these models).
+
+In practice, it is challenging to collect dense captioning datasets from human annotators. If asked to write an image description, the result often only mentions a few salient visual elements and lacks detail. If a minimum word count is enforced, annotators will either take too long to type, making collection uneconomical, or copy-and-paste responses from proprietary VLMs, circumventing our goal to avoid distillation. As a result the open research community has struggled to create such datasets without relying on synthetic data from proprietary VLMs. Our key innovation is a simple but effective data collection methodology that avoids these problems: we ask annotators to describe images in speech for 60 to 90 seconds rather than asking them to write descriptions. We prompt the annotators to describe everything they see in great detail and include descriptions of spatial positioning and relationships. Empirically, we found that with this modality switching "trick" annotators provide far more detailed descriptions in less time, and for each description we collect an audio receipt (i.e., the annotator's recording) proving that a VLM was not used. In total, we collected detailed audio descriptions for 712k images that were sampled from 70 diverse topics (e.g., street signs, memes, food, drawings, websites, blurry photos, etc.).
+
+Our fine-tuning data mixture includes standard academic datasets as well as several newly collected datasets, all of which we have released. While the academic datasets primarily allow the model to work well on benchmark datasets, our newly collected datasets enable a wide range of important functionality including the ability to answer general questions about images in chats with users beyond the scope of the academic benchmark datasets, improves OCR-centric tasks like reading documents and charts, enables accurate reading of analog clocks, and allows the model to point to one or more visual elements in the image. Pointing provides a natural explanation grounded in image pixels resulting in new and improved capabilities for Molmo. We believe that in the future pointing will be an important communication channel between VLMs and agents. For example, a robot could query a pointing-enabled VLM for a waypoint or the location of an object to pick up, or a web agent could query the VLM for the location of a user interface element to click.
+
+A description of the newly collected datasets is available below.
+
+PixMo-Cap
+
+PixMo-Cap is a dataset for pre-training VLMs to understand images in great detail. It contains 712,000 distinct images with approximately 1.3 million dense image captions. The captions were generated by human annotators who provided detailed 60-90 second spoken descriptions of diverse web images, which were then transcribed and refined using language models. The dataset covers a wide range of topics and includes detailed descriptions of image contents, objects, text, positions, subtle details, background, style, and color.
+
+PixMo-AskModelAnything
+
+PixMo-AskModelAnything is a dataset designed to enable AI models to answer diverse questions about images. It includes 162,000 question-answer pairs for 73,000 images, created through a process where human annotators selected images, wrote questions, and iteratively refined answers generated by a language model based on image captions and OCR output. The dataset also incorporates unusual requests, such as answers written upside down, to increase diversity.
+
+PixMo-Points
+
+PixMo-Points is a dataset that includes image captioning data where human annotators were asked to point at objects in images and write descriptions of them. The dataset contains 2.3 million question-point pairs from 428,000 images, including instances where annotators pointed to every occurrence of a described object and cases where objects were not present in the image. This dataset aims to enable models to point to anything described by text, count objects by pointing, and use pointing as a form of visual explanation.
+
+PixMo-CapQA
+
+This dataset contains 214,000 question-answer pairs generated from 165,000 image captions using a language model. The questions cover diverse topics and styles to increase variety.
+
+PixMo-Docs
+
+This dataset includes 255,000 text and figure-heavy images (charts, documents, tables, diagrams) with corresponding code generated by a language model. It also contains 2.3 million question-answer pairs based on the generated code.
+
+PixMo-Clocks
+
+This is a synthetic dataset of 826,000 analog clock images with corresponding questions and answers about the time. The dataset features about 50 different watch types and 160,000 realistic watch face styles with randomly chosen times.
+
+Vision-language model evaluation is evolving rapidly with new academic benchmarks constantly appearing. These benchmarks work well for evaluating specific skills, but doing well on them often requires answering questions in a benchmark-specific style. These answers are often short and do not work well in other settings. As a result, academic benchmarks provide only a partial picture of how a model performs. To complement these benchmarks we also perform a human evaluation that allows us to rank models according to user preference.
+
+For academic benchmarking, we attempted to collect results for all models on a set of 11 commonly used academic benchmarks.[1] We prioritized using numbers published by the authors themselves when they were available, but many were missing. When results were not available, we attempted to find the best previously reported values from other technical reports or from public leaderboards, such as the OpenVLM Leaderboard. Finally, if a value was still missing we computed it ourselves. We note that computing results is difficult in practice and for a fixed model results on a given benchmark can vary by a large amount (e.g., 10 percentage points) depending on the details of how it was evaluated. Further complicating matters, in many cases critical evaluation details, such as what prompts were used or how the data was processed, may not be available making it difficult to reproduce published results. These issues underscore the importance of open evaluation .
+
+We also avoid making a strong distinction between claimed "zero-shot" performance (often reported for closed-data models) and the supervised performance of models that explicitly train on benchmark training sets. The distinction between supervised training and zero-shot transfer is fuzzy since one can curate new data sources that serve as effective proxies for any given benchmark's literal training data. When training data is not disclosed, the community has no means of evaluating zero-shot transfer claims.
+
+For our human evaluation, we collected a diverse set of image and text prompt pairs and queried a set of VLMs for responses. We then presented the resulting image-text-response triplets for all VLM pairings to a set of ~870 human annotators who gave pairwise preference rankings. From these preference rankings, we calculated an ELO ranking using the Bradley-Terry model following the methodology of LMSYS Org's Chatbot Arena. We collected over 325,231 pairwise comparisons across 27 models, making it the biggest human preference evaluation for multimodal models to date. As a reference, our ELO rankings are based on 3X more votes than Chatbot Arena (LMSYS) for vision models.
+
+Broadly speaking, the academic benchmark results and human evaluation strongly agree, with the exception of Qwen VL2 which performs strongly on the academic benchmarks and comparatively under performs in the human evaluation.
+
+[1] AI2D test, ChartQA test, VQA v2.0 test, DocQA test, InfographicVQA test, TextVQA val, RealWorldQA, MMMU val, MathVista testmini, CountBenchQA, Flickr Count (we collected this new dataset that is significantly harder than CountBenchQA).
+
+We highlight a few key results:
+
+Our most efficient Molmo model MolmoE-1B, based on our fully open OLMoE-1B-7B mixture-of-experts LLM, nearly matches the performance of GPT-4V on both academic benchmarks and human evaluation.
+
+Our two Molmo-7B models perform comfortably between GPT-4V and GPT-4o on both academic benchmarks and human evaluation, and significantly outperform recently released Pixtral 12B models on both benchmarks.
+
+Our best-in-class Molmo model, Molmo-72B, achieves the highest academic benchmark score and ranks second on human evaluation, just slightly behind GPT-4o.
+
+Our best Molmo model also outperforms several state-of-the-art proprietary systems, including Gemini 1.5 Pro and Flash and Claude 3.5 Sonnet.
+
+Our model architecture follows the simple and standard design of combining a language model with an image encoder. It consists of four components: (1) a pre-processor that converts the input image into a set of multiscale, multi-crop images; (2) a ViT image encoder that independently maps each of these images into a set of vision tokens; (3) a connector that projects the vision tokens to the language model's input dimension with an MLP and then pools the vision tokens to reduce their count; and (4) a decoder-only Transformer LLM.
+
+From this template, we construct a family of models that is parameterized by the choice of vision encoder and LLM. Given these choices, the subsequent training data and recipe are the same for all models (aside from optimizer learning rates). For the vision encoder, all of our released models use OpenAI's ViT-L/14 336px CLIP model which provides consistently good results (while this model uses closed data, it can be reproduced from scratch as shown by MetaCLIP; we use the model from OpenAI because it was trained for higher resolution images). For the LLM, we have trained models on a variety of choices at different scales and degrees of openness including: the fully open-weight and data OLMo-7B-1024 (using the October, 2024 pre-released weights, which will be public at a later date), the efficient fully open-weight and data OLMoE-1B-7B-0924, open-weight Qwen2 7B, open-weight Qwen2 72B, open-weight Mistral 7B, open-weight Gemma2 9B, and Phi 3 Medium). Today we are releasing 4 samples from this family.
+
+Starting from an independently pre-trained vision encoder and LLM, our training process is simple and consists of two stages: (1) multimodal pre-training for caption generation using our newly collected captioning data and (2) supervised fine-tuning using our dataset mixture described above. All model parameters are updated in both stages. We do not use RLHF.
+
+Our first release included a demo, inference code, a brief technical report on arXiv and the following model weights:
+
+MolmoE-1B, a mixture of experts model with 1B (active) 7B (total)
+
+Molmo-7B-O, our most open 7B model
+
+Molmo-7B-D, our demo model
+
+Molmo-72B, our best model
+
+In part 2, we have released:
+
+A major update to the technical report, including in-depth implementation details and extensive ablation experiments revealing the important model and data design decisions
+
+Our PixMo family of datasets
+
+Training and evaluation code to complement the already available inference code
+
+Future Molmos releases will include:
+
+Updated model weights based on new OLMo releases
+
+A version of Molmo based on the MetaCLIP vision encoder and OLMo LLM that will be the most open version of Molmo yet, where every bit of data used in the entire model, including pre-trained vision encoder and LLM, are open
+
+Join us on Discord
+
+Join Ai2's Discord server to talk about our OLMoE app or any of our open models, share your projects, and connect with other researchers and developers working on truly open AI.
+
+Follow us or share this post:
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Fluid language model benchmarking  | Ai2</title><link>https://allenai.org/blog/fluid-benchmarking</link><guid>https://allenai.org/blog/fluid-benchmarking</guid><pubDate>Sun, 30 Nov 2025 08:12:23 GMT</pubDate><description>&lt;![CDATA[September 16, 2025
+
+Valentin Hofmann - Ai2
+
+When we benchmark language models, we typically administer the same evaluation items (e.g., multiple-choice questions) to every model. However, models vary widely in capability, so using a static item set can be suboptimal—much like giving the same exam to both elementary school and college students.
+
+Could benchmarking be improved by tailoring evaluation items to each model?
+
+In our upcoming COLM paper, we introduce Fluid Benchmarking , a new evaluation approach that dynamically selects items matched to a model’s capability level. Empirically, we find that Fluid Benchmarking enhances evaluation along several dimensions. For example, on MMLU, it achieves higher validity and lower variance than standard methods while using fifty times fewer items , thus simultaneously reducing evaluation costs and improving evaluation quality.
+
+Fluid Benchmarking is based on item response theory (IRT) , a statistical framework from psychometrics that leverages the joint response patterns of many test takers to estimate latent item characteristics. In simple terms, items answered correctly by fewer test takers tend to be more difficult, and items with steep accuracy differences between stronger and weaker test takers tend to be more discriminative.
+
+For Fluid Benchmarking, we adapt IRT to language models by drawing upon publicly available evaluation results from the Open LLM Leaderboard . We learn item characteristics for six benchmarks: ARC Challenge, GSM8K, HellaSwag, MMLU, TruthfulQA, and WinoGrande.
+
+The specific IRT model we use yields two parameters for each benchmark item:
+
+Difficulty indicates the capability level at which a model has a 50% probability of answering the item correctly.
+
+Discrimination indicates how sharply the item distinguishes between models of differing capabilities.
+
+In IRT, test takers – in our case, language models – are represented by a parameter called ability . Models with higher ability are on average more likely to answer items correctly.
+
+Provided a benchmark with learned difficulty and discrimination parameters, and provided a model’s responses to those items, we can use statistical methods such as maximum likelihood estimation to estimate the model’s ability on that benchmark. The estimated ability serves as an alternative to standard accuracy, offering a performance measure that incorporates item characteristics. For example, items with low discrimination contribute less to the estimated ability, whereas standard accuracy treats all items equally.
+
+IRT provides for a systematic way to adapt evaluation items to a language model’s capability.
+
+In Fluid Benchmarking, when we evaluate a model, we begin with an item of average difficulty and estimate the model’s ability based on its response. For the next step, we select the item that is most suitable for the current ability estimate. After the model responds, we update the estimate and select the next item. This process repeats until the number of administered items reaches the allotted budget, at which point we compute the final ability estimate using the model responses on all selected items.
+
+To determine the most suitable item at each step, we use Fisher information to quantify how informative each item is, given the current ability estimate. This approach can be shown to minimize the standard error of the ability estimate, yielding the most precise measurement of the model’s performance.
+
+In our paper, we apply Fluid Benchmarking to language model evaluation during pretraining, a setting where model capabilities evolve rapidly. We find that Fluid Benchmarking dynamically adapts to these changes, administering easier items early in training and progressively more difficult items later.
+
+To assess whether this adaptivity improves evaluation quality, we compare Fluid Benchmarking against several baselines, including prior benchmarking methods based on IRT. We find that across all examined dimensions, Fluid Benchmarking consistently enhances evaluation quality.
+
+For example, Fluid Benchmarking increases external validity : evaluation results generalize better to other benchmarks targeting the same capability.
+
+One reason for the improved validity is that Fluid Benchmarking automatically avoids mislabeled items, resulting in a relative reduction of mislabeled items by 99%.
+
+Fluid Benchmarking also reduces the step-to-step variance in benchmark performance curves during pretraining, yielding a clearer learning signal.
+
+Furthermore, it produces more monotonic training curves , delaying the saturation point at which a benchmark stops being informative for a given pretraining run.
+
+All these benefits come with substantial gains in evaluation efficiency . We require far fewer items to achieve the same – or better – evaluation quality. On MMLU, for instance, Fluid Benchmarking attains higher validity and lower variance than standard methods while using 50 times fewer items, and often even outperforms evaluation on the full benchmark.
+
+Our work on Fluid Benchmarking shows that language model evaluations can be substantially improved by moving beyond the until-now universal practice of static benchmarking, which assumes a globally optimal set of evaluation items for all language models. Overall, we see our study as an important contribution to the never-ending challenge of improving AI evaluation methodology.
+
+Read the paper
+
+Inspect the code
+
+Download the data
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>DR Tulu: An open, end-to-end training recipe for long-form deep research  | Ai2</title><link>https://allenai.org/blog/dr-tulu</link><guid>https://allenai.org/blog/dr-tulu</guid><pubDate>Sun, 30 Nov 2025 08:12:20 GMT</pubDate><description>&lt;![CDATA[November 18, 2025
+
+Ai2
+
+Deep research is about building agentic systems that can plan, search, and synthesize information from diverse sources to produce in-depth, well-attributed answers to complex questions. Done well, these capabilities could accelerate scientific discovery and allow students and professionals to explore unfamiliar domains with expert-level rigor, backed by transparent citations and reasoning traces.
+
+Given the increasing success of proprietary deep research systems, there has been growing interest in building open alternatives. Many recent approaches rely on Reinforcement Learning from Verifiable Rewards (RLVR)—training agents on short-form QA tasks where answers can be automatically verified through comparison to a ground-truth answer. However, these existing RLVR recipes don't directly transfer to open-ended deep research tasks. Training agents to handle long-form, tool-intensive research workflows is difficult: models must integrate evidence across many sources while justifying each step, meaning that there isn’t a single "correct" answer to verify against. Evaluating long-form responses is intrinsically challenging—the criteria for quality are often underspecified, static rubrics can't capture the full range of response quality, and LM judges must keep pace with a rapidly evolving, incredibly vast body of world knowledge. Because of these difficulties, prior work often resorts to fixed, hand-crafted report generation pipelines built on closed models. To our knowledge, the community still lacks both a clear understanding and a practical recipe for training fully open deep research agents.
+
+To address these challenges, we introduce Deep Research Tulu (DR Tulu ), the first open model that is directly trained for long-form deep research tasks through an end-to-end training recipe that combines supervised fine-tuning (SFT) and Reinforcement Learning with Evolving Rubrics (RLER). DR Tulu starts from a strong base model and progresses through multiple training stages: SFT on high-quality, naturally occurring information-seeking queries, followed by online RL with RLER tailored to long-form research.
+
+Combined with our agent stack, which lets DR Tulu flexibly choose among multiple search and browsing tools, this training recipe yields an open model that substantially outperforms prior open deep research models – including much larger systems – across rigorous industry benchmarks. Our Qwen3-based DR Tulu-8B example model even matches or exceeds several proprietary research agents while remaining significantly smaller – and cheaper – per deep research query.
+
+To make this work reproducible and extensible, we’re releasing all the components of DR Tulu: the full training recipe and code, our DR Tulu-8B checkpoint, our RLER rubric generation and training framework, and dr-agent-lib, an open research library built on MCP with multi-tool search, asynchronous tool calling, and an accompanying evaluation suite.
+
+Demo | Models &amp; data | Code | Technical report
+
+Our core challenge was building a model that can flexibly adapt its depth of response, switching between concise answers and multi-paragraph reports depending on a question’s complexity. Deep research is inherently dynamic: as the model searches and acquires new information, the space of possible outputs evolves during execution, making fixed rubrics inadequate. Add to this that evaluating multi-source synthesis requires verifying that claims are faithfully grounded across multiple documents and reasoning steps—far harder than checking short-form answers.
+
+At inference time, DR Tulu runs an auto-search loop and chooses between three actions:
+
+think for internal planning
+
+call_tool to invoke a search or browsing tool
+
+answer to produce a final response
+
+Inside the final answer, the model wraps claims in citation tags that link back to supporting sources.
+
+When given a research question, the model begins by planning what information it needs and which sources to consult. It then iteratively searches and gathers evidence from multiple places, synthesizing findings, identifying gaps, and refining its strategy based on what it learns.  DR Tulu adapts its search depth to question complexity—simple queries might need one or two searches, while complex research questions could involve many tool calls exploring multiple angles.
+
+Research questions demand varied information sources. Scientific research benefits from scholarly databases, healthcare queries need authoritative medical sources, while general inquiries work best with broad web search. To support this diversity, we built our inference system using the Model Context Protocol (MCP) , treating tools as swappable components. In our default setup, DR Tulu has access to three search tools:
+
+google_search , which returns top web snippets
+
+web_browse , which extracts full-page text from URLs
+
+paper_search , which retrieves relevant paragraphs from open-access research papers
+
+This MCP-based design lets you bring your own tools – API search, local retrieval and reranking, site-specific readers, or domain-specific databases – via a unified protocol. Our agent library, dr-agent-lib, provides a programmable MCP-based frontend for experimenting with prompt templates, multi-stage workflows, and fine-grained tool-calling strategies, without retraining the underlying model.
+
+Training research agents typically relies on reward signals. Recently, RLVR has proven effective for complex tasks with clear success criteria (e.g., math problems with verifiable answers, pass/fail coding tasks). But this approach struggles with open-ended deep research, where there's no single, clear evaluation criterion.
+
+Using a general-domain LM-as-judge that offers high-level feedback on helpfulness or writing quality provides convenient but biased signals. Models learn to optimize superficial patterns rather than genuine quality: they produce responses that sound comprehensive without synthesizing diverse sources, cite cherry-picked evidence that's easy to retrieve rather than most relevant, or exploit consistent judge preferences for certain writing styles or response lengths. These issues compound as the model discovers and exploits weaknesses in static evaluation criteria.
+
+Inspired by the success of evaluating long-form responses with detailed rubrics, including our ScholarQA-CS line of benchmarks, we address this with RLER. RLER makes the reward function itself adaptive, evolving along three main axes:
+
+Instance-specific, search-grounded criteria. Rather than applying generic evaluation prompts, we build a rubric tailored to each question. For every training query, we first run a web and paper search seeded by the original question and feed the question plus retrieved context into a rubric-generator model. This produces a persistent set of search-based rubrics that encodes up-to-date, instance-specific criteria for what a good answer should contain.
+
+Positive and negative evolving rubrics. During online RL, we periodically sample multiple rollouts from the current policy and ask the rubric generator to propose new criteria that compare these responses. This yields two types of evolving rubrics: positive and negative rubrics. Positive rubrics reward new, high-value strategies or evidence the model has discovered but that isn’t yet captured in the rubric pool (e.g., consulting an underused data source or providing an especially useful intermediate analysis). Negative rubrics explicitly penalize failure modes and reward hacking, such as copying retrieved text verbatim, padding answers with irrelevant content just to increase apparent coverage, or overusing citations without adding genuine synthesis. By keeping both positive and negative rubrics in play, RLER both encourages emerging good behaviors and quickly suppresses emerging exploitative ones.
+
+Dynamic rubric buffer and auxiliary citation rewards. As training proceeds, we maintain a rubric buffer that filters and ranks rubrics based on how discriminative they are. Rubrics that no longer differentiate between good and bad responses – those with near-zero reward variance – are dropped, and we retain only a bounded number of the most informative rubrics for each question. Alongside rubric-based rewards, we add small format and citation rewards that check whether the model follows the expected output protocol and attaches faithful citations that actually support its key claims.
+
+Equipped with these mechanisms, we train DR Tulu in multiple high-level steps: prompt curation, SFT with teacher-generated trajectories to establish basic research skills, and online RL with RLER to refine tool use, synthesis quality, and citation behavior.
+
+In preliminary experiments, we found that applying RLER directly to a base LM led to weak tool use and low-quality reports, and failed to promote effective exploration. To bootstrap deep research skills, we first run a distillation SFT stage.
+
+We start by curating diverse prompts that reflect realistic open-ended deep research tasks. We draw from publicly available user-interaction logs – SearchArena and our OpenScholar platform – and filter them with an LM that rates each prompt on a 1–5 scale for whether it truly demands multi-step search, planning, and synthesis. This yields a pool of realistic long-form research questions. We also mix in a moderate amount of short-form, verifiable data from HotpotQA, TaskCraft, WebWalker-Silver, and MegaScience, plus additional challenging synthetic prompts inspired by PopQA. These questions ensure DR Tulu can still answer concise fact-based queries and reason about shorter chains of evidence, even though the model is primarily optimized for long-form research.
+
+We use GPT-5 as a teacher to generate full trajectories – explicit “thinking” traces, tool calls, tool outputs, and final answers – on our curated pool of long-form and short-form prompts. GPT-5 is given a detailed system prompt that describes the deep research workflow and exposes the same three tools (google_search, paper_search, web_browse), and we ask it to produce entire trajectories end-to-end.
+
+Because GPT-5 doesn’t expose its native internal reasoning, we instruct it to emit explicit mock thinking tokens before each tool call or answer. We then apply two lightweight rejection-sampling filters to ensure trajectories satisfy our requirements:
+
+For all prompts, we verify that trajectories follow the expected tool-calling and answer formats (e.g., properly structured tool calls, well-formed final answers with citations).
+
+For short-form prompts, we discard trajectories whose final answer does not exactly match the gold answer, following prior RLVR-style work on verifiable QA.
+
+The resulting filtered dataset contains a mixture of high-quality long-form and short-form trajectories. Training DR Tulu-8B on this data gives the model a reasonable initial strategy for planning, calling tools, and citing sources before we introduce RLER.
+
+After SFT establishes basic deep research capabilities, we further train DR Tulu-8B with online RL using RLER, allowing the model to explore and improve both its tool use and answer quality in a web-enabled environment.
+
+We build on GRPO, using a variant that supports multi-rollout training and scalable, tool-augmented generation. For RL, we train exclusively on long-form questions from our curated pool (including additional SearchArena/OpenScholar prompts and questions from this dataset ). At each training step, we:
+
+Generate multiple rollouts per query with real tool calls.
+
+Compute rewards by combining search-based persistent rubrics, evolving positive and negative rubrics, and small auxiliary format and citation rewards.
+
+Update the model using a GRPO-style loss, with sample packing and a 1-step asynchronous training setup that lets us overlap generation and learning.
+
+To reduce computational overhead and keep tool usage efficient, we employ asynchronous tool calling: tool requests are sent immediately when the model triggers them, rather than waiting for an entire batch to finish generating. When a rollout issues a tool call, that rollout is temporarily put to sleep while other rollouts continue generating, allowing search and generation to overlap wherever possible. Our tool calls are mediated by dr-agent-lib, which manages concurrency, caching, and rate limits under the MCP abstraction.
+
+We evaluated DR Tulu-8B across seven benchmarks covering both long-form research synthesis and short-form factual retrieval.
+
+Four benchmarks – ScholarQA-CSv2 (part of AstaBench ), ResearchQA, DeepResearch Bench, and HealthBench – evaluate multi-source synthesis with citation requirements. ScholarQA-CSv2 focuses on literature synthesis over scientific papers, ResearchQA assesses synthesis of up-to-date scientific literature, DeepResearch Bench covers general-domain questions spanning technology and policy, and HealthBench targets healthcare research requiring expert-level guidance. Our experiments show that supporting multiple search modalities (general web, browsing, and scholarly search) is important for performance across these tasks.
+
+Three additional benchmarks – SimpleQA, WebWalkerQA, and 2Wiki – test retrieval speed and factual grounding for concise answers, emphasizing precision over synthesis depth.
+
+Long-form results. Our best 8B DR Tulu agent – DR Tulu-8B (RL) – substantially outperforms open baselines on all four long-form benchmarks—ScholarQA-CSv2, HealthBench, ResearchQA, and DeepResearch Bench. On ScholarQA-CSv2, it reaches 86.7 versus 42.5 for WebExplorer-8B and 32.9 for WebThinker-32B-DPO, despite being 4x smaller. On ResearchQA and DeepResearch Bench, DR Tulu-8B (RL) scores 71.1 and 41.8, compared to 64.8/36.7 for WebExplorer-8B and 48.6/23.3 for WebThinker-32B-DPO.
+
+Beyond overall scores, DR Tulu-8B (RL) also improves the quality of long-form deep research reports. On ScholarQA-CSv2, it attains a rubric score of 84.8 with large gains in citation precision and recall (90.6 and 76.1), meaning answers are not only more comprehensive but also better grounded in the underlying literature.
+
+Proprietary systems. Compared to proprietary deep-research agents, DR Tulu-8B (RL) matches or exceeds performance on several long-form benchmarks. On ScholarQA-CSv2, it outperforms all proprietary systems we evaluated, including OpenAI Deep Research (79.6) and Perplexity Deep Research (67.3). On ResearchQA and DeepResearch Bench, it remains competitive with Claude-Sonnet Search, Perplexity Sonar (high), Perplexity Deep Research, Gemini Deep Research, GPT-5+Search, and OpenAI Deep Research, often trailing by only a few points.
+
+Despite similar average scores, model behavior can look quite different. On ScholarQA-CSv2, for example, OpenAI Deep Research generates answers that are roughly three times longer than DR Tulu’s and contain about twice as many citations, while achieving similar overall scores. DR Tulu’s reports are much more compact, suggesting that RLER encourages focused synthesis rather than simply adding length and references.
+
+DR Tulu-8B (RL) is inexpensive to run for the high performance it delivers. Under our evaluation configuration (and counting only external API calls, assuming hardware and hosting costs are already paid), a typical deep research query costs approximately $0.00008. Even if the agent issues the absolute maximum number of search calls allowed during evaluation (10), the per-query API cost is still capped at about $0.0075.
+
+By contrast, OpenAI Deep Research costs about $1.80 per ScholarQA-CSv2 query, and our Asta pipeline using Claude Sonnet costs about $1.30 per query.
+
+HealthBench remains challenging. On HealthBench, DR Tulu-8B (RL) achieves 43.7, clearly ahead of open deep research models but still leaving significant headroom. Because most proprietary systems do not yet report HealthBench scores, we treat it as an open area for improvement, especially for queries that require expert-level clinical guidance.
+
+Clinically grounded case study. Beyond industry benchmarks, we applied DR Tulu to a real-world challenge: investigating disease-causing gene variants using expert-curated data from the N=1 Collaborative . This task is a natural fit for deep research agents: the model has to search across bioinformatics databases, research papers, and case reports, then synthesize sparse, heterogeneous evidence into a coherent assessment of whether a variant is eligible for antisense oligonucleotide (ASO) gene therapies. Unlike our standard benchmarks, this isn’t an existing leaderboard task—it was constructed specifically for this study to test how well DR Tulu generalizes to a new, clinically meaningful setting.
+
+We create a new evaluation dataset, GeneticDiseasesQA, consisting of 47 questions derived from 24 disease-causing genetic variants. Questions focus on information genetics experts use to assess variant eligibility for gene therapy strategies—reasoning about molecular properties, disease-causing mechanisms, and potential therapeutic approaches. For each question, we prompt deep research systems to generate a long-form report that both answers the question and provides supporting evidence for each claim.
+
+Outputs are scored with GPT-4.1 along several dimensions, including final answer (whether the expert-annotated key fact is mentioned in the response), evidence quality (whether the right kinds of evidence appear in the cited statements), and evidence synthesis: whether the model links multiple sources together in a coherent, relationship-level explanation. We compare DR Tulu-8B (RL) to several baselines, including an auto-search baseline (Qwen3-8B + our search stack), our Asta agent using Claude Sonnet, OpenAI Deep Research (o4-mini), and GPT-5 + OpenAI Search. For DR Tulu, Qwen3-8B + Our Search, and Asta, we average over three runs; for OpenAI Deep Research and GPT-5 + Search, we report one run each due to cost and inference time.
+
+The results show that DR Tulu consistently outperforms the Qwen3-8B + Our Search baseline across all categories, indicating that our method generalizes to tasks unseen during training. DR Tulu also outperforms both Asta (based on Claude Sonnet) and Gemini 3 Pro on the overall GeneticDiseasesQA score. GPT-5 + OpenAI Search achieves the highest overall score, but DR Tulu achieves stronger evidence synthesis, producing reports that more clearly connect evidence across papers and databases. DR Tulu-8B lags behind the best proprietary systems that use state-of-the-art LMs such as GPT-5 and Gemini 3 Pro on final-answer correctness, due to differences in underlying model capacity, though it does similarly on evidence support, and it outperforms Gemini 3 Pro on evidence support and evidence synthesis in particular.
+
+Short-form results. Although DR Tulu-8B (RL) is optimized for long-form research, it also remains competitive on short-form QA. We evaluate on SimpleQA, 2Wiki, and WebWalkerQA, using top-1 predictions judged by GPT-4.1 under a unified evaluation pipeline. Across these tasks, DR Tulu-8B (RL) substantially outperforms our naive Qwen3-8B RAG baseline and improves the average short-form score by 4.4 points over our SFT-only model, showing that our long-form-oriented training recipe generalizes well to concise, factoid questions.
+
+We’re making available the entirety of our DR Tulu research and training stack under a permissive license.
+
+Releasing all of DR Tulu’s components serves three goals. First, it enables reproducibility and transparency: we release our curated prompt datasets, training and evaluation code (including our RLER implementation), and our 8B model checkpoint so others can replicate our results and study how reward functions and tool configurations shape behavior. Second, it provides deployment flexibility—you can run the agent with your own MCP tool stack, infrastructure, and privacy constraints. Third, it supports extensibility: the dr-agent-lib agent library lets you plug in domain-specific tools and retrieval systems without retraining by simply describing new tools to the model. Taken together, these artifacts make DR Tulu the first fully open, end-to-end deep research framework.
+
+We encourage you to experiment with different tool configurations, audit the agent’s research steps, and test how DR Tulu handles your domain's research questions. If you find issues or ways to improve the approach, we'd love to hear about them.
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>AstaBench: Rigorous benchmarking of AI agents with a holistic scientific research suite  | Ai2</title><link>https://allenai.org/blog/astabench</link><guid>https://allenai.org/blog/astabench</guid><pubDate>Sun, 30 Nov 2025 08:12:17 GMT</pubDate><description>&lt;![CDATA[August 26, 2025
+
+Ai2
+
+Update 10/27:
+
+Our AstaBench paper is now on arXiv ! The original early preprint linked in this post is still available for reference here , but please note that it is not maintained; any updates or corrections will be made to the arXiv version.
+
+We released an update to AstaBench ( astabench 0.3.1 ), which adjusts paper search task instructions to more fairly reflect the scoring criteria. Updated results can be found in the arXiv paper (the numbers in this blog post remain unchanged from the original version). Overall, the change leads to improved general agent scores on the Paper Finder task and mixed effects on the LitQA2-FullText-Search task, and approximately doubles costs for both, but does not change our main conclusions. The Paper Finder and Asta v0 agents are unaffected by the change as they overrode the portion of the task instructions that was modified, and Paper Finder still significantly outperforms the ReAct-style general agents.
+
+AI agents are increasingly being applied to complex real-world problems like science. They hold the promise to revolutionize scientific productivity by automating reviews of the literature, replicating experiments, analyzing data, and even proposing new directions of inquiry. Indeed, there are now many agents, ranging from OpenAI and Google’s general-purpose deep research systems to specialized science-specific agents such as AI Scientist and AIGS .
+
+But with so many different agents—many behind paywalls and all evaluated in their own bespoke ways—how are AI developers and the public to know which perform best? Our investigation found existing evaluation methods unable to answer this question, leading us to develop a new, more rigorous approach to benchmarking agents, which guided our development of a new benchmark suite, AstaBench , in order to provide a better gauge of the state of the art.
+
+AstaBench enables comparison of both general-purpose and specialized agents on a diverse set of over 2,400 problems across four areas where AI can help human scientists: literature understanding, code and execution, data analysis, and end-to-end discovery. Since simple mechanisms, such as directing an AI system to repeat a task many times and voting, are known to increase accuracy while running up inference costs, AstaBench evaluates the cost of running an agent as well as the quality of its answers.
+
+Also, to ensure a level playing field, we’re releasing a series of baseline agents with the first set of standard tools that enables controlled, reproducible evaluation with realistic, production-grade search tools that operate over a comprehensive collection of scientific papers. This allows our measurements to isolate AI reasoning capabilities from mere access to knowledge.
+
+Later in this post, we go into more details about AstaBench, and also explain:
+
+Our new criteria for rigorous benchmarking of agents that guided AstaBench's design
+
+A comparison to existing benchmarks for AI agents highlighting AstaBench’s unique value
+
+The new tooling and resources we built to support benchmarking AI agents
+
+AstaBench leaderboard early results and analysis
+
+But first, let’s summarize some learnings based on initial tests of 57 agents across 22 classes (or types) of agent architecture—including both general-purpose and task-specific agents, open-source and closed agents, and systems powered with open- and closed-weight models (full details are available in the technical report and leaderboard ). Not every agent could handle the full range of problem areas, so the overall (cross-category) leaderboard shows the 18 agent instances that could do so:
+
+AI-powered scientific research assistance is still far from solved, as evidenced by the generally low overall scores on AstaBench, with the best (highest-scoring) agent – our own Asta v0 (which uses a mixture of LLMs depending on the task*) – scoring 53.0%. The fact that Asta v0 scores about 10% higher than the next best agent, ReAct with gpt-5 (43.3%), also shows the power that comes from designing a special-purpose agent for scientific tasks. However, this higher score also comes with the tradeoff of significantly higher development (engineering) cost, and, for certain tasks – specifically those in the area of end-to-end-discovery – higher runtime cost.
+
+The best economical model is ReAct powered by claude-3-5-haiku (score 20%, at a minimal cost of $0.03 per problem). With a marginally higher cost ($0.04), ReAct using gpt-5-mini scores surprisingly high at 31%, which is within close reach of much costlier models.
+
+Data analysis was one of the hardest categories, with no agent scoring above 34%. This suggests that much more work will be required in order to develop agents that can reliably analyze and generate meaningful scientific hypotheses from structured datasets.
+
+Literature understanding is the most mature area for scientific research agents, with 44 agent instances able to solve problems in one of the benchmarks in this domain. Interestingly, none of the external/commercial scientific research agents were able to perform the full range of AstaBench research tasks, though many did well in literature understanding.
+
+For the task of scientific question answering, our agent Asta Scholar QA, Elicit, and SciSpace Deep Review are the best tools on these tests (all score about 85% or higher on ScholarQA-CS2). The other external/commercial agents are not far behind, but also don't beat a simple ReAct agent powered by a good language model and with access to a comprehensive textual index.
+
+Among literature search agents, our Asta Paper Finder stands out as a remarkably impressive system, scoring over double its closest rival (ReAct) on PaperFindingBench, and 15% above it on the LitQA2-FullText-Search benchmark.
+
+Language model performance can be unintuitive. Powering a general agent with an expensive model can lower the overall cost. As just one example, even though the per-token cost of o3 is 6-10x higher than that of gemini-flash, a ReAct agent powered by gemini often takes more steps or gets stuck in loops, causing it to cost 4x more per problem while achieving half the score.
+
+Unfortunately, even the best open-weight LLMs lag far behind their closed competitors for scientific agent control. Smolagents Coder with llama-4-scout was the best open-weight system, but its 12.4% score is far behind Asta v0 (53.0%) or even ReAct with gpt-5 (43.3%). While gpt-5 did notably well when powering a general ReAct agent (~3% gain over o3 and claude-sonnet-4), it didn’t provide comparable gains when guiding our more specialized science agents, such as Asta Scholar QA, Asta DataVoyager, and Asta Code. Scholar QA, DataVoyager, and Code perform worse with gpt-5 than with previous models, while ReAct performs much better. This makes us speculate that perhaps gpt-5 was specially post-trained to control the increasingly common ReAct-style workflows.
+
+These are just a few conclusions from our initial analysis. Please see the technical report for details or check out the AstaBench leaderboard .
+
+*The current version of Asta v0 routes each problem to one of five task-specific helper agents, overall using five language models: claude-sonnet-4, gemini-2.0-flash, o3, gpt-4.1, and gpt-4o.
+
+**In AstaBench, for general solvers, model/agent reasoning effort is always set to "medium"—the default. For task-specific solvers, the reasoning effort varies. Work is underway to add reasoning effort to the leaderboard.
+
+Why create a whole new benchmark suite for agents?
+
+As we started developing our own science agents, we found that existing agent evaluations all had deficiencies (Table 1), so we formulated several criteria for rigorous benchmarking of agents in general:
+
+The task suite must reflect the complexity of real-world usage. This requires a diverse set of challenging problems that are informed by real-world usage data, which is typically guarded by product companies.
+
+Agent tools must support reproducible experiments, even as knowledge changes. Available information, and hence the correct answers to some questions, changes day-to-day (e.g., as new papers are published). Fair assessment must control for these factors (e.g., by specifying a date cutoff for information being retrieved with answers), yet the community today lacks large-scale reproducible search tools for agents.
+
+Reporting must account for confounding variables — especially computational cost and tool usage . It’s essential to account for cost, since even simplistic strategies, such as taking a majority vote over repeated invocation, can boost accuracy by burning cash. And by controlling for tool usage, we can separate gains due to agent architecture from benefits attributable to privileged access to specialized information sources. Current leaderboards fail to properly account for these variables.
+
+Task interfaces must be standardized to facilitate integration of general agents. General agents that can perform many different tasks are likely to better meet diverse real-world needs. Unfortunately, most previous benchmark suites require general agent developers to adapt agents for individual tasks, introducing developer bias and hindering development.
+
+Baselines must be strong and diverse to support state-of-the-art claims and future development. Current agent suites lack comprehensive baselines, making it hard to know if reported performance is truly state-of-the-art and, if so, what aspect of the agent design caused the gains.
+
+The remainder of this post details how AstaBench addresses these criteria.
+
+Benchmark suite with broad coverage of realistic scientific research tasks
+
+Part of how AstaBench satisfies these criteria comes through its holistic set of over 2,400 problems, including many based on real user requests to Asta agents . These problems are arranged into 11 benchmarks in 4 high-level categories: literature understanding, code and execution, data analysis, and end-to-end discovery.
+
+Each AstaBench problem has an associated scoring rubric that describes what constitutes a good answer to that specific question. We use the “ LLM-as-a-judge” paradigm to grade each submission using the appropriate rubric.
+
+Our benchmarks are ready for use by new agents. They set a new compatibility standard with interfaces decoupled from agents, self-sufficient instructions, and standard task tools and submission procedures.
+
+A standard scientific research environment for agents
+
+Scientific research builds upon past discoveries, so understanding the literature is essential. Unfortunately, previous benchmarks lack standardized tools for accessing the literature and don't control for the fact that new discoveries may change the correct answers to questions over time, making it hard to attribute performance differences to agentic reasoning as opposed to differing retrieval corpora.
+
+AstaBench provides the first high-quality, standard scientific research execution environment for agents. The Asta Scientific Corpus tool, in Asta resources and integrated into AstaBench, lets agents search and traverse a production-grade (large-scale) literature corpus, with date-restricted access for enhanced reproducibility. Agents can also perform reproducible experiments with the Computational Notebook tool in our sandboxed execution environment. Like our benchmarks, our tools are ready for use by new agents: they are cleanly decoupled from agents (unlike other suites), provide easy integration via the Model Context Protocol (MCP) , and are callable from both host processes and sandboxed code execution.
+
+Leaderboards that level the playing field for agents
+
+We created the agent-eval Python package to power agent benchmark suites and leaderboards—including the AstaBench leaderboard—that provide more level comparisons and enhanced reproducibility. Under the hood for individual benchmarks, our package leverages the U.K. AI Security Institute's open-source Inspect evaluation framework, which provides detailed logging, debugging interfaces, broad model and eval compatibility, and more.
+
+Importantly, the AstaBench leaderboard shows the Pareto frontier across reasoning accuracy and computational cost, since there are common ways to trade one for the other . Our displayed costs are time-invariant; model usage details logged (locally) by Inspect enable our package to calculate monetary costs across all submissions using consistent pricing even as provider costs change over time.
+
+Our package collects submission source code and logs for display on the leaderboard, warning users about reproducibility issues like uncommitted or changed source code during their experiments.
+
+The AstaBench leaderboard highlights controlled and transparent submissions – which enhance understanding and trust – and warns about results that may not be comparable due to use of external tools, closed-source or model weights, or missing logs or cost information.
+
+A comprehensive collection of standardized AI agents, with new scientific research agents
+
+As part of Asta resources, we are releasing the agent-baselines suite of 22 classes of AI agents: a new collection of nine open-source Asta scientific research agents (including Asta v0) that demonstrate leading performance on AstaBench tasks, plus many baseline agents ranging from well-known agents from the scientific literature to wrappers around closed products. Unlike other agent suites, our agents have broad benchmark compatibility and local model cost reporting when run in Inspect.
+
+We open-source these agents both to illuminate their strengths and weaknesses, as well as to provide easy starting points for developers to extend into novel approaches. Our suite enables measuring the capabilities of general-purpose agents, such as those based on a ReAct or deep research architecture, in addition to those optimized for a specific research task (e.g., Perplexity and Elicit for literature synthesis). As we show through our experiments, these types of cross-architecture comparisons are especially important to understand tradeoffs between generality and expertise (and to uncover new methods of agentic control).
+
+Join us
+
+AstaBench represents a major step towards better agent evaluation, but it is just the beginning of a new era for scientific AI. By providing a transparent, rigorous, and extensible framework, we hope to accelerate research on both AI agency and scientific reasoning, empowering both researchers and developers to push the boundaries of what science agents can do.
+
+We have much more in the works:
+
+We are actively pushing the performance-cost frontiers in AstaBench and closing the gap for truly open agents by developing new agent techniques, tools, and open models specialized for scientific research.
+
+We are continuing to refine our LLM-as-a-judge grading procedures , especially for challenging scientific discovery tasks.
+
+We plan to release fresh benchmark problems that use the latest scientific knowledge—which combats contamination by virtue of being past the model training cut-off dates.
+
+We also plan to release new challenging benchmarks that test more aspects of collaboration with humans, and deepen coverage of problems in impactful fields such as biomedicine.
+
+Finally, we are committed to measuring the latest advances —both by testing the newest models and expanding our agent-baselines suite of agents.
+
+Join us as we chart the path toward smarter, more reliable agents that are able to make new scientific discoveries:
+
+Read more details in the AstaBench paper .
+
+View the performance of current agents – or submit your own – on the AstaBench leaderboard .
+
+Evaluate your agent using AstaBench .
+
+Build your own agent using the agent-baselines repository .
+
+Create your own benchmark suite and leaderboard with the agent-eval package .
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Asta DataVoyager: Data-driven discovery and analysis  | Ai2</title><link>https://allenai.org/blog/asta-datavoyager</link><guid>https://allenai.org/blog/asta-datavoyager</guid><pubDate>Sun, 30 Nov 2025 08:12:15 GMT</pubDate><description>&lt;![CDATA[October 1, 2025
+
+Ai2
+
+Scientists don't lack for questions they want answered—they lack hours in the day and tools they can trust to get those answers. Experimental logs live in spreadsheets; instrument readings arrive as CSVs; and results tables pile up across projects. Turning those structured files into answers takes time and often requires advanced programming skills to be done efficiently.
+
+To fill the gap, we’re launching DataVoyager in Asta , our ecosystem for scientific research agents. Built to address the challenges scientists face in drilling down into structured datasets, Asta DataVoyager delivers data-driven discovery and analysis capabilities that allow you to make queries about structured files in plain language and get clearly cited, explainable answers with copyable code, clear visuals, and a concise, well-supported summary.
+
+Our work with CAIA
+
+The Cancer AI Alliance (CAIA) has already prototyped a federated instance of Asta DataVoyager on its platform. CAIA – which unites four leading cancer centers – today announced its federated learning platform that enables AI models to travel to each participating cancer center’s secure, de-identified data to learn from it locally, generating a summary of its learnings without individual clinical data ever leaving institutional firewalls. Ai2’s engagement with CAIA is made possible by generous support from Allen Family Philanthropies.
+
+Read the CAIA announcement here .
+
+CAIA’s custom version of Asta DataVoyager will allow approved scientists and researchers to query these data models in plain language and unlock insights from more diverse AI models trained on each cancer center’s data. CAIA can then run analyses and share de-identified results, unlocking insights without compromising data privacy or security.
+
+As part of the initial project, researchers who are part of CAIA are preparing a lung cancer study using Asta DataVoyager to look at treatments and outcomes federated across the clinical data of multiple institutions, exploring factors like time to surgery with neoadjuvant chemo-immunotherapy, the impact of adding immunotherapy after definitive radiation, and targeted drugs versus standard platinum chemotherapy.
+
+When complete, this prototype could yield novel, actionable real-world insights to improve patient care.
+
+“We are excited about the possibility of providing powerful and secure analytics tools to cancer researchers who may not have AI expertise,” says Jeff Leek, PhD, VP and Chief Data Officer at Fred Hutch Cancer Center and Holder of the J. Orin Edson Foundation Endowed Chair. Leek is also the founder and scientific director of CAIA. “When I think about the future of where I want it to go, I think about this tool in the hands of clinicians, helping to answer important questions that will ensure the best possible care for cancer patients.”
+
+CAIA will also compare the analysis code generated by Asta DataVoyager to code produced by expert biostatisticians, and use this to understand the quality of the machine-generated outputs.
+
+Deep analysis for structured data
+
+Asta DataVoyager is a trusted AI collaborator—one that lets researchers make queries about data in natural language and get transparent, reproducible answers they can act on. It was designed from the start to be intuitive for users, regardless of their comfort level working with dataset analysis tooling.
+
+Users upload a dataset in CSV, Excel (.xlsx), JSON (.json/.jsonl), HDF5, TSV, or Parquet format and ask a question (e.g., “Which treatment arm shows the steepest improvement after week 6?”), along with an optional prompt to establish context (e.g., “use these units, measurement cadence, treatment conditions, and outcome variables”) so that Asta DataVoyager makes better initial choices.
+
+Asta DataVoyager then outputs:
+
+A crisp answer to the user’s question, written for scientists
+
+Copyable visuals that make the finding understandable at a glance
+
+Copyable code that reproduces the analysis
+
+A methods section that documents assumptions, detailed reasoning steps, and statistical tests conducted—so users can cite the procedure or adapt it
+
+Importantly, the output is structured and largely consistent across runs. That makes it easier to share with collaborators, copy to a lab notebook, or include in a preprint’s supplementary materials without much hand-reformatting.
+
+Ask follow-ups (“Control for baseline weight,” “Perform non-parametric tests,” “What if we cap outliers at the 99th percentile?”), and Asta DataVoyager adds new cells to the report (equivalent to adding a cell in a Python notebook)—maintaining provenance as the analysis evolves.
+
+Trustworthy tools for research
+
+Asta DataVoyager is a starting point for trustworthy, conversational analysis. It allows teams to stay in full control of their data—they can delete datasets at any time from Asta’s hosted portal or secure on-premises, datacenter, and private cloud deployments.
+
+Data handling is explicit and user-defined. Scientists can install Asta DataVoyager on their own infrastructure or private server and configure the system so that data remains in their purview. That’s critical for teams using sensitive or proprietary data, or operating under clinical or agency constraints.
+
+Asta DataVoyager supercharges your statistical toolkit. It’s about shortening the path from a question to a well-supported answer—and making each step visible so your collaborators, reviewers, and you can understand and reliably trust the result.
+
+Reach out to the Asta team to discuss secure deployments and pilot projects, and sign up for updates below.
+
+In early pilots and collaborations, Asta DataVoyager is already helping drive science forward. We look forward to hearing what Asta’s new features enable for you—and suggestions to make them even better.
+
+Sign up for updates, or to request early access.]]&gt;</description></item><item><title>Making AI citations count with Asta  | Ai2</title><link>https://allenai.org/blog/asta-citations</link><guid>https://allenai.org/blog/asta-citations</guid><pubDate>Sun, 30 Nov 2025 08:12:12 GMT</pubDate><description>&lt;![CDATA[October 8, 2025
+
+Shriya Atmakuri, Amanpreet Singh, and Doug Downey - Ai2
+
+When you ask an AI system a question and get back a detailed answer, you probably already know there are real people behind that knowledge. Underpinning every AI response are hours of work by scientists who conducted experiments, authors who wrote papers, researchers who shared their discoveries with the world, and countless others.
+
+But here's the problem: these people aren’t always properly or precisely credited when AI systems use and synthesize their work to respond to queries. In academic research, we track how often papers get cited—it's how we measure scientific impact. But even when models cite papers in their responses, those citations aren't counted anywhere.
+
+We're taking a first step to change that. Today, we're releasing data that shows which scientific papers our agentic platform for research and discovery, Asta , relies on most when answering questions. Think of it as creating a citation count for the AI era—a way to measure which research is actually powering AI answers across thousands of queries.
+
+Why this matters
+
+Consider a researcher who spends years on a breakthrough, publishes their findings, and then sees AI use that work to answer questions with no record that it was their research enabling those answers.
+
+This isn't just about hurt feelings. In the scientific world, getting cited – referenced by other researchers – can make or break a career. Citations influence who gets hired, promoted, or funded. They're the currency of scientific reputation.
+
+Right now, when AI systems like ChatGPT or Asta cite a paper in their answers, those citations vanish into the void. Unlike traditional academic citations that get tracked in databases like Google Scholar and our Semantic Scholar , nobody's keeping score of which papers are driving AI responses. We think that should change.
+
+What we're doing about it
+
+Starting today, we're releasing statistics showing which papers Asta cites most often when responding to questions. We'll update this data every week, and anyone can access it for free.
+
+Asta helps scientists by reading through mountains of research papers and writing detailed reports that answer their questions, complete with citations. This approach, known as Retrieval-Augmented Generation (RAG), works in two steps: first, the system retrieves relevant source articles from our large database of scientific papers; second, it uses a model to compose a report that synthesizes information from those retrieved sources and cites them.
+
+This has become the standard approach for AI systems that answer questions about scientific literature. Similar "deep research" functionality can be found in OpenAI's Deep Research , Elicit , SciSpace , and FutureHouse's tools.
+
+The RAG approach is necessary because scientific papers relevant to users' questions often come out after a model has been trained. Even for older papers that were in the training data, crucial details typically aren't captured by LLMs, which tend to encode more commonly-expressed general knowledge rather than specific experimental findings.
+
+While RAG doesn't solve the harder problem of tracing how training data shaped a model's knowledge, it does make it plain which sources are being explicitly retrieved and cited in the outputs. And that means we can track and publicly credit those papers.
+
+Every time someone uses Asta’s Summarize literature tool *, we now track which papers get cited and make that information public. (Note that we can only track papers in our Semantic Scholar database.) So far, we've logged data from 113,292 queries over more than 7 months, recording 4,951,364 citations across 2,072,623 different papers.
+
+It's worth noting that the authors in our data are just textual names—we don’t currently attempt to determine which names refer to the same individual in the case of individuals who share a name or go by multiple names. We hope to address this in the coming months by integrating an improved version of the author disambiguation algorithm used in Semantic Scholar.
+
+*We only track data from users who’ve opted into detailed metrics sharing.
+
+What we're learning
+
+The most popular papers reflect who's using the tool. Right now, most Asta users are AI researchers (with biomedical scientists as the next biggest group). Asta’s top five most cited papers are seminal natural language processing studies from the past 10 years. Further, looking at Asta’s top-cited papers in Medicine and Materials Science, we see that several of the top-ranked papers in those fields are also AI-related.
+
+Naturally, as with any metric, if these rankings became a target for researchers, Goodhart’s law would apply. That is to say, if researchers started optimizing their work to get cited by AI systems such as Asta rather than focusing on genuine scientific contribution, the citation counts would lose their meaning as indicators of impact, and we would have to consider ways to prevent such gaming.
+
+Are we making the "rich get richer"? One worry about AI literature tools is that they might keep recommending the same famous papers over and over, while overlooking equally good work from lesser-known researchers. This concern echoes broader research on preferential attachment and cumulative advantage in citation networks, where highly-cited papers tend to accumulate even more citations over time.
+
+The data suggests the opposite is happening. The table below shows that Asta's citations are actually less skewed toward the most popular papers than citations from human authors are. For papers cited by both Asta and at least one paper in 2025, we compared their citation counts in Asta with their citation counts from papers published in 2025 to date in Semantic Scholar. At higher percentiles—representing the most highly-cited work—the gap widens dramatically: human authors are far more likely than Asta to cite the most prominent papers.
+
+For example, the top 10% most-cited papers account for 34.0% of all Asta citations, compared to 63.0% of citations from papers published in 2025. The disparity is even more pronounced at the top 1%: these highly-cited papers receive 30.6% of citations from papers but only 9.2% from Asta—more than three times the difference.
+
+This suggests that Asta may actually be helping surface relevant but less famous work that human researchers typically overlook. Rather than amplifying existing inequalities in scientific recognition, Asta appears to be distributing its citations more evenly based on relevance to users' questions, not on a paper's existing popularity.
+
+Of course, this doesn't mean citation inequality isn't a concern—it just means that, at least in this dataset, we're not seeing evidence that AI tools are making it worse. One caveat is that Asta’s citations reflect not only how the system works, but also the queries that users pose.  Under a different query workload, we may see different patterns.
+
+The retraction problem. Asta occasionally cites papers that have been retracted (pulled from the scientific record because of errors or misconduct). Important recent reporting has drawn attention to this fact—a number of AI systems built to aid in scientific research inadvertently cite retracted papers.
+
+We investigated this phenomenon in Asta by checking our citations log against the RetractionWatch database, which tracks problematic papers**. Out of roughly five million citations, about 5,448 went to retracted papers. That's only 0.11%, meaning it's rare—but not zero. Even occasionally surfacing retracted content could lead to mistakes, so we're working hard on fixing this by flagging or removing retracted papers from our results.
+
+**We used the 2025/09/25 snapshot of the database.
+
+What this doesn’t solve—yet
+
+Being transparent about citations is a good start, but it doesn’t solve the whole problem. The remaining challenge is trickier: AI models are trained on trillions of words from millions of sources, and every single piece of text leaves a tiny fingerprint on the AI model's parameters—the billions of numerical values that determine how it thinks and responds. Right now, we don't have a foolproof way to trace which training materials influenced a particular AI’s answers.
+
+Our citation data only captures papers that Asta explicitly references in its reports—it doesn't account for all the knowledge baked into the AI model's parameters during training. This is a hard, unsolved technical problem .
+
+The research community is pursuing several promising approaches to tackle this. These include mathematical techniques based on influence functions , new architectures like our FlexOlmo that use mixture-of-experts designs to explicitly separate contributions from different data sources, and tools like our OLMoTrace that let users quickly find the training text most similar to an AI’s output.
+
+Together with the wider AI community, we’ll continue to refine and develop new approaches to properly credit the data that shapes AI behavior.
+
+Looking ahead
+
+The future of AI should include credit where credit is due, as others have long argued . Ours is just a first step toward a bigger vision: a world where people who create content can share their work freely, confident that they'll get credit when AI systems use it and that this credit will be publicly tracked across those systems’ answers.
+
+We hope other AI companies will follow suit and release similar data—imagine if we could see which scientific papers are most influential across all the major AI systems. It would give us an unprecedented view of what's shaping scientific understanding in real time.
+
+Want to explore the data yourself? We'll be updating it regularly here , and we'd love to hear your thoughts on what other features would be useful.
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item><item><title>Asta: Accelerating science through trustworthy agentic AI  | Ai2</title><link>https://allenai.org/blog/asta</link><guid>https://allenai.org/blog/asta</guid><pubDate>Sun, 30 Nov 2025 08:12:09 GMT</pubDate><description>&lt;![CDATA[August 26, 2025
+
+Ai2
+
+Today we announce Asta, our bold initiative to accelerate science by building trustworthy and capable agentic assistants for researchers, alongside the first comprehensive benchmarking system to bring clarity to the landscape of scientific AI. As AI use expands across the sciences, researchers in every field need helpful systems they can understand, verify, and trust. Asta is designed to fill this need.
+
+The Asta ecosystem brings together three essential components to advance scientific AI. At its center are the Asta agents, tools to assist (not replace) human researchers performing complex, real-world scientific tasks. To promote transparency and raise the bar across the broader landscape of scientific AI, AstaBench provides a rigorous, domain-relevant benchmarking framework for evaluating and comparing any agent—not just Asta. And for AI developers, Asta resources offers a set of software components and standards to help build, test, and refine scientific AI agents.
+
+Asta is an evolving initiative with many milestones ahead. By releasing each component along the way, we will continue to improve scientific AI agents through real-world usage and feedback from the research and AI development communities. Realizing the potential of AI for science is a shared effort, and we invite you to learn more about what we're releasing, where we're headed, and how we can move forward together.
+
+Why do we need Asta?
+
+Scientific research is only getting more complex. Scientists must navigate an ever-expanding body of literature, run experiments, analyze data, and iterate quickly—often while managing fragmented tools and cognitively demanding workflows. It’s easy to miss relevant findings, duplicate work, or overlook connections across disciplines. We believe that AI has the potential to help, but so far, it hasn’t delivered. Despite early signs of promise, many systems fall short: they hallucinate, lack transparency, and struggle with reproducibility. In a field where rigor is non-negotiable, that’s a problem.
+
+Scientists remain skeptical—and AI researchers face a different challenge: without trusted standards, it’s hard to evaluate whether models are truly capable of the deep reasoning science demands.
+
+For researchers , Asta offers agents designed to work the way scientists think—helping frame research questions, trace ideas to evidence, and clarify what’s established or still unresolved in a field. AstaBench ensures these agents are evaluated against real-world tasks, building trust and scientific rigor.
+
+For those building scientific AI agents who need a reliable way to evaluate and improve their work, AstaBench and Asta resources provide a complete agent evaluation environment and tools to facilitate the creation of production-ready, state-of-the-art agents. AstaBench offers leaderboards and real-world benchmarks that make it easy to test, compare, and iterate on AI agents.
+
+Asta resources includes our own open-source and baseline agents ready to fork and compare against, open language models post-trained on science, and modular tools enabling agents to perform scientific research tasks. These tools are easy to use via the Model Context Protocol (MCP) and support both reproducible, time-fixed evaluation and up-to-date real-world usage.
+
+"The way research is being done, and the way code and papers are being written, is changing quite drastically, right in front of our eyes. Good literature reviews should play the role of reducing tunnel vision in the scientific community, and Asta does that very well.”  — Subbarao Kambhampati, Professor of Computer Science at Arizona State University and former President of the Association for the Advancement of Artificial Intelligence (AAAI).
+
+How is Asta different?
+
+Unlike general-purpose AI systems, Asta is specifically built for science. We designed it for full transparency—every output is cited and traceable to its sources, supporting reproducibility, peer review, and methodological rigor. To meet the demands of complex research, Asta doesn’t just respond—it plans, executes, and iterates, autonomously carrying out critical steps. And because openness is foundational to our mission, the Asta agents and evaluation framework are open-source.
+
+Our goal is to augment – never replace – scientists across diverse fields with AI collaborators they can trust. Asta is also designed to advance the science of AI. While many AI agents perform well in constrained settings – where goals are predefined, options are limited, and outcomes are easy to verify, such as in customer support – scientific research demands a different kind of intelligence, one capable of building on prior knowledge while introducing ideas that are novel, verifiable, and impactful.
+
+Most current benchmarks test agentic AI and isolated aspects of scientific reasoning, but rarely evaluate agentic behavior rigorously or capture the full skill set required for scientific research. Simple strategies, like repeating a task many times and voting on the answer, may yield high accuracy but only by consuming exorbitant resources, so it is important to measure both accuracy and cost. Scientific AI needs evaluations that reflect the real complexity of research.
+
+AstaBench fills that gap as an open source agent evaluation framework and suite of benchmarks for assessing AI assistants on core scientific tasks requiring reasoning. Beyond validating Asta, AstaBench advances the field by setting a rigorous standard for evaluating any agentic AI in real-world, high-stakes domains, ensuring these systems serve as valuable research partners.
+
+We invite the broader community to build on Asta’s components and help push the boundaries of scientific AI.
+
+"More than ever before, researchers struggle with literature search and synthesis. Ai2's Asta ecosystem of AI agents, benchmarks, and tools helps to break these barriers. Its system is poised to accelerate the path from hunch to insight, transforming how we navigate the vast landscape of scientific understanding."  — James Evans, Professor and Director of the Knowledge Lab at the University of Chicago
+
+Asta, now and the future
+
+Asta is designed to support researchers who need to navigate large volumes of information, analyze data, and generate insights efficiently—without compromising scientific rigor. It’s specially built for people who need to regularly review literature, form hypotheses, run analyses, and communicate findings, especially those collaborating across disciplines or exploring emerging topics where connecting ideas is key. Core discovery and synthesis features from Asta, such as Ai2 Paper Finder and Ai2 Scholar QA , were first released as standalone tools. Now, informed by real-world use, they’re being refined and folded into Asta as part of a broader push towards a unified user-centric experience, with more tools on the way.
+
+Our initial release of Asta includes three core functions:
+
+Find papers helps you discover relevant research using an LLM-powered search experience, like Google Scholar on steroids, that mirrors the multi-step reasoning process of expert researchers. It reformulates queries, follows citations, and explains why each paper is relevant, making it easier to find exactly what you're looking for—even when keywords fail.
+
+Summarize literature turns complex research questions into structured, comprehensive summaries—every claim backed by a clickable citation and often an inline excerpt. It scans millions of abstracts and full-text papers, clusters evidence, and distills findings into clear sections that highlight key results, disagreements, and open questions.
+
+Analyze data (available in beta for select partners) turns natural language questions into structured, reproducible analyses. It explores your dataset, generates hypotheses, runs statistical tests, and explains the results—making data-driven discovery faster, clearer, and accessible across disciplines.
+
+In the long run, Asta aims to bring advanced AI capabilities into one intuitive interface, helping researchers work faster, think deeper, and stay focused on the science. We are training AI systems to perform all of the skills of a developing research assistant. Once their performance and explanatory abilities meet the bar for real scientific value, they’ll be incorporated into Asta.
+
+Here are some of the skills that we plan to release in the future:
+
+Experiment replication: Quickly duplicate computational experiments described in research papers, finding online repos and data, and loading appropriate packages.
+
+Hypothesis generation: Explore and refine testable research questions grounded in existing evidence. Automatically identify discoveries that hold promise, using AI as a research assistant.
+
+Scientific programming: Write code to perform computational experiments, including data cleaning, simple machine learning, and simulations.
+
+“I use Asta daily to weekly—I work with it to help inform our therapeutic discovery programs at NewLimit. Science is mostly a game of choosing which experiment to run, and exactly how to run it. Improving our performance on those selection and design tasks means we're more likely to make discoveries for each unit of time and capital invested.”  — Jacob Kimmel, Co-Founder and President of NewLimit
+
+Today we’re releasing the first version of our evaluation framework and benchmarking suite, AstaBench, which contains over 2,400 problems across 11 benchmarks in four core categories: literature understanding, code and execution, data analysis, and end-to-end discovery. AstaBench helps scientists identify which agents best support their needs through task-relevant leaderboards, while giving AI developers a standard execution environment and standard tools to test the scientific reasoning capabilities of their agents compared to a large integrated collection of well-known baselines from the literature, including both open and closed LLM foundation models and agents.
+
+A key feature is AstaBench’s reporting of the Pareto frontier across reasoning accuracy and computational cost, making tradeoffs transparent—similar to approaches like ARC-AGI . It also includes agent tools like date-restricted retrieval, which limits agents to open-access scientific papers published before a task’s “research date.” This ensures tests remain reproducible even as science advances and enables apples-to-apples evaluation of agent reasoning, akin to giving every student the same calculator and open textbook.
+
+Learn more in the AstaBench technical blog post .
+
+Testing 57 AI agents across 22 different architectures shows progress but clear limitations—only 18 handled all benchmarks, with modest scores overall. Our domain-specific Asta v0 (which uses a mixture of LLMs) led at 53.0%, ~10 points above ReAct-gpt-5, though at higher engineering and runtime costs. Cheaper setups like ReAct-claude-3-5-haiku (20%) and ReAct-gpt-5-mini (31%) offered strong cost-performance tradeoffs. Data analysis remains the hardest domain, while literature review tasks are most mature, where our Asta Paper Finder and Asta Scholar QA agents matched or outperformed rivals.
+
+Note: Asta v0 is an experimental agent not used in the production version of Asta today. The open source versions of Paper Finder and Scholar QA also may differ from the production versions; for example, while Paper Finder production is based on the open source library, there are some proprietary artifacts, including artifacts tied to our UI infrastructure, that we aren’t able to open-source.
+
+Asta resources is a set of first-party Asta and baseline agents, methods for searching and navigating the scientific literature, and agent tools that are fully integrated with AstaBench to provide a complete environment for AI developers to build, test, and refine trustworthy scientific AI agents.
+
+It includes the Scientific Corpus Tool , an MCP extension of our Semantic Scholar API that provides agents free access to a 200M+ normalized index of papers, already serving over 1.5 billion queries per year. This new tool, designed for seamless use with agents via MCP, enables both sparse and dense full-text semantic search across open-access papers. It also offers additional functions that make it easy to implement agents that follow common graph-based discovery strategies, such as starting from one paper to find more recent work in the area that cites it, or identifying other papers written by the same authors.
+
+Perhaps even more impactful are Asta resources' comprehensive library of open-source agents and open language models that have been post-trained for science .
+
+We believe these developer tools will democratize the field, dramatically lowering the time and cost required to develop truly intelligent agents that can reason deeply about science—and indeed about other aspects of the world as well.
+
+Learn more in the Asta resources details page .
+
+“Compared to other AI tools I often use, Asta goes deeper into the possibilities of the data. It doesn’t just point to the obvious patterns in the data; it gets into some of the more nuanced possibilities of the problem. In my research, not only has Asta helped me do much more analysis with complex plots and modeling, but it has also enabled me to view its internal narrative, making sure the analyses are robust and communication-worthy.” — Sanchaita Hazra, Principal Statistician at DeepFlux
+
+Summary
+
+Asta is a bold initiative that will continue to grow and evolve. While the agentic AI field is moving rapidly, we will stay true to the long-term vision of accelerating science and the values of being transparent and scientifically grounded.
+
+Crucially, true to Ai2’s mission and the Asta project’s aim to advance the capabilities of agents, AstaBench and all the agents in the baseline set – which include versions of the production Asta agents – are fully open-source. Developers and researchers have the ability to inspect, fine-tune, and adapt them for their own purposes, as well as deploy those agents privately.
+
+Whether you’re a researcher needing a trustworthy AI research assistant, an AI developer looking for accessible tools and benchmarks, or anyone interested in scientific AI agents, we invite you to join us on the journey.
+
+Try Asta today .
+
+Subscribe to receive monthly updates about the latest Ai2 news.]]&gt;</description></item></channel></rss>

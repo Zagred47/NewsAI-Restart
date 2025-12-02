@@ -1,0 +1,208 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="mb-8 flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-slate-900">Your Sources</h1>
+    <a href="{% url 'source_add' %}"
+        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        Add Source
+    </a>
+</div>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-md">
+    <ul role="list" class="divide-y divide-slate-200">
+        {% for source in sources %}
+        <li>
+            <div class="px-4 py-4 sm:px-6">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-indigo-600 truncate">{{ source.slug }}</p>
+                    <div class="ml-2 flex-shrink-0 flex items-center gap-3">
+                        <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full status-badge-{{ source.id }}"
+                            style="background-color: {% if source.is_active %}#dcfce7{% else %}#f3f4f6{% endif %}; color: {% if source.is_active %}#166534{% else %}#6b7280{% endif %};">
+                            <span class="status-text-{{ source.id }}">{% if source.is_active %}active{% else
+                                %}inactive{% endif %}</span>
+                        </p>
+
+                        <button type="button"
+                            class="toggle-btn relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+                            data-source-id="{{ source.id }}"
+                            style="background-color: {% if source.is_active %}#4f46e5{% else %}#d1d5db{% endif %};"
+                            role="switch" aria-checked="{{ source.is_active|yesno:'true,false' }}">
+                            <span class="sr-only">Toggle source</span>
+                            <span
+                                class="toggle-indicator pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+                                style="transform: translateX({% if source.is_active %}20px{% else %}0{% endif %});"></span>
+                        </button>
+
+                        <button type="button"
+                            class="run-btn inline-flex items-center p-1.5 border border-transparent rounded-full shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ml-2"
+                            data-source-id="{{ source.id }}" title="Run scraping now">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2 sm:flex sm:justify-between">
+                    <div class="sm:flex">
+                        <p class="flex items-center text-sm text-slate-500">
+                            <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                            </svg>
+                            {{ source.url }}
+                        </p>
+                    </div>
+                    <div class="mt-2 flex items-center text-sm text-slate-500 sm:mt-0">
+                        <p>
+                            Added on {{ source.created_at|date:"M d, Y" }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Logs Section -->
+                <div class="mt-4 border-t border-slate-100 pt-4">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-slate-500">
+                                {% if source.last_scraped_at %}
+                                Last run: {{ source.last_scraped_at|date:"M d, Y H:i:s" }}
+                                {% else %}
+                                Never run
+                                {% endif %}
+                            </div>
+                            {% if source.last_scrape_log %}
+                            <details class="group relative">
+                                <summary
+                                    class="text-xs text-indigo-600 cursor-pointer hover:text-indigo-800 list-none flex items-center gap-1 select-none">
+                                    <span>View Logs</span>
+                                    <svg class="w-3 h-3 transition-transform group-open:rotate-180" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </summary>
+                                <div
+                                    class="mt-2 p-3 bg-slate-50 rounded-md border border-slate-200 overflow-x-auto w-full max-w-2xl">
+                                    <pre
+                                        class="text-xs text-slate-700 whitespace-pre-wrap font-mono max-h-60 overflow-y-auto">{{ source.last_scrape_log }}</pre>
+                                </div>
+                            </details>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        {% empty %}
+        <li class="px-4 py-12 text-center">
+            <p class="text-slate-500">No sources added yet.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Toggle functionality
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const sourceId = this.dataset.sourceId;
+                const indicator = this.querySelector('.toggle-indicator');
+                const badge = document.querySelector('.status-badge-' + sourceId);
+                const statusText = document.querySelector('.status-text-' + sourceId);
+
+                fetch(`/sources/${sourceId}/toggle/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json'
+                    },
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const isActive = data.is_active;
+
+                            // Update toggle button
+                            this.style.backgroundColor = isActive ? '#4f46e5' : '#d1d5db';
+                            this.setAttribute('aria-checked', isActive ? 'true' : 'false');
+                            indicator.style.transform = isActive ? 'translateX(20px)' : 'translateX(0)';
+
+                            // Update status badge
+                            badge.style.backgroundColor = isActive ? '#dcfce7' : '#f3f4f6';
+                            badge.style.color = isActive ? '#166534' : '#6b7280';
+                            statusText.textContent = data.status_text;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error toggling source:', error);
+                        alert('Failed to toggle source. Please try again.');
+                    });
+            });
+        });
+
+        // Run Now functionality
+        const runButtons = document.querySelectorAll('.run-btn');
+
+        runButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const sourceId = this.dataset.sourceId;
+                const originalContent = this.innerHTML;
+
+                // Show loading state
+                this.disabled = true;
+                this.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>`;
+
+                fetch(`/sources/${sourceId}/run/`, {
+                    method: 'GET',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                    },
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            const count = data.new_articles;
+                            let msg = `Scraping completed!\nFound ${count} new articles.`;
+
+                            // Show logs if available
+                            if (data.logs && data.logs.length > 0) {
+                                msg += "\n\n--- Execution Logs ---\n" + data.logs.join("\n");
+                            }
+
+                            alert(msg);
+
+                            // Reload page to show updated logs/timestamp
+                            window.location.reload();
+                        } else {
+                            let msg = 'Error running scraping: ' + (data.errors ? data.errors.join(', ') : 'Unknown error');
+                            if (data.logs && data.logs.length > 0) {
+                                msg += "\n\nLogs:\n" + data.logs.join("\n");
+                            }
+                            alert(msg);
+
+                            // Reload page to show logs even on error
+                            window.location.reload();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error running source:', error);
+                        alert('Failed to run source scraping. Please try again.');
+                        this.disabled = false;
+                        this.innerHTML = originalContent;
+                    });
+            });
+        });
+    });
+</script>
+{% endblock %}

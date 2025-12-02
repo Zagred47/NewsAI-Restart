@@ -1,0 +1,160 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="mb-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-slate-900">Your Interests</h1>
+        <a href="{% url 'interest_add' %}"
+            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Add Interest
+        </a>
+    </div>
+
+    <!-- Threshold Slider -->
+    <div class="bg-white shadow rounded-lg p-6 mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <label for="threshold-slider" class="text-sm font-medium text-slate-900">
+                Global Relevance Threshold: <span id="threshold-value" class="text-indigo-600 font-bold">{{ threshold
+                    }}</span>/10
+            </label>
+            <span class="text-xs text-slate-500">Only articles scoring above this threshold will be shown</span>
+        </div>
+        <input type="range" id="threshold-slider" min="0" max="10" value="{{ threshold }}"
+            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" style="accent-color: #4f46e5;">
+        <div class="flex justify-between text-xs text-slate-500 mt-2">
+            <span>0 - Show All</span>
+            <span>5 - Balanced</span>
+            <span>10 - Best Only</span>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-md">
+    <ul role="list" class="divide-y divide-slate-200">
+        {% for interest in interests %}
+        <li>
+            <div class="px-4 py-4 sm:px-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-indigo-600 truncate">{{ interest.name }}</p>
+                        <p class="mt-1 text-sm text-slate-600">{{ interest.description|truncatewords:20 }}</p>
+                        {% if interest.exclusions %}
+                        <p class="mt-1 text-xs text-slate-500">
+                            <span class="font-semibold">Exclusions:</span> {{ interest.exclusions|truncatewords:10 }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div class="ml-4 flex-shrink-0 flex items-center gap-3">
+                        <span
+                            class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full status-badge-{{ interest.id }}"
+                            style="background-color: {% if interest.is_active %}#dcfce7{% else %}#f3f4f6{% endif %}; color: {% if interest.is_active %}#166534{% else %}#6b7280{% endif %};">
+                            <span class="status-text-{{ interest.id }}">{{ interest.is_active|yesno:"active,inactive"
+                                }}</span>
+                        </span>
+                        <button type="button"
+                            class="toggle-btn relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+                            data-interest-id="{{ interest.id }}"
+                            style="background-color: {% if interest.is_active %}#4f46e5{% else %}#d1d5db{% endif %};"
+                            role="switch" aria-checked="{{ interest.is_active|yesno:'true,false' }}">
+                            <span class="sr-only">Toggle interest</span>
+                            <span
+                                class="toggle-indicator pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+                                style="transform: translateX({% if interest.is_active %}20px{% else %}0{% endif %});"></span>
+                        </button>
+                        <a href="{% url 'interest_edit' interest.id %}"
+                            class="text-indigo-600 hover:text-indigo-900 text-sm font-medium">Edit</a>
+                        <a href="{% url 'interest_delete' interest.id  %}"
+                            class="text-red-600 hover:text-red-900 text-sm font-medium">Delete</a>
+                    </div>
+                </div>
+                <div class="mt-2 text-xs text-slate-500">
+                    Created {{ interest.created_at|date:"M d, Y" }}
+                </div>
+            </div>
+        </li>
+        {% empty %}
+        <li class="px-4 py-12 text-center">
+            <p class="text-slate-500">No interests defined yet. Add your first interest to start filtering articles!</p>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Threshold slider functionality
+        const thresholdSlider = document.getElementById('threshold-slider');
+        const thresholdValue = document.getElementById('threshold-value');
+
+        thresholdSlider.addEventListener('change', function () {
+            const newThreshold = this.value;
+            thresholdValue.textContent = newThreshold;
+
+            fetch('{% url "update_threshold" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ threshold: parseInt(newThreshold) })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('Threshold updated to', data.threshold);
+                    } else {
+                        alert('Failed to update threshold: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to update threshold');
+                });
+        });
+
+        thresholdSlider.addEventListener('input', function () {
+            thresholdValue.textContent = this.value;
+        });
+
+        // Toggle interest functionality
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const interestId = this.dataset.interestId;
+                const indicator = this.querySelector('.toggle-indicator');
+                const badge = document.querySelector('.status-badge-' + interestId);
+                const statusText = document.querySelector('.status-text-' + interestId);
+
+                fetch(`/interests/${interestId}/toggle/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json'
+                    },
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const isActive = data.is_active;
+
+                            // Update toggle button
+                            this.style.backgroundColor = isActive ? '#4f46e5' : '#d1d5db';
+                            this.setAttribute('aria-checked', isActive ? 'true' : 'false');
+                            indicator.style.transform = isActive ? 'translateX(20px)' : 'translateX(0)';
+
+                            // Update status badge
+                            badge.style.backgroundColor = isActive ? '#dcfce7' : '#f3f4f6';
+                            badge.style.color = isActive ? '#166534' : '#6b7280';
+                            statusText.textContent = data.status_text;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error toggling interest:', error);
+                        alert('Failed to toggle interest. Please try again.');
+                    });
+            });
+        });
+    });
+</script>
+{% endblock %}

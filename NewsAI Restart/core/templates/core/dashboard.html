@@ -1,0 +1,144 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+{% if not has_sources or not has_interests %}
+<div class="max-w-3xl mx-auto py-12">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-slate-900 mb-4">Welcome to NewsAI</h1>
+        <p class="text-lg text-slate-600">Let's set up your personalized news feed. You need both interests and sources
+            to get started.</p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+        <!-- Step 1: Interests -->
+        <div
+            class="bg-white overflow-hidden shadow rounded-lg border {% if not has_interests %}border-indigo-500 ring-2 ring-indigo-500 ring-opacity-50{% else %}border-green-200{% endif %}">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-slate-900">1. Define Interests</h2>
+                    {% if has_interests %}
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        Completed
+                    </span>
+                    {% else %}
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                        Required
+                    </span>
+                    {% endif %}
+                </div>
+                <p class="text-slate-600 mb-6">Tell us what topics you want to track. We'll use AI to filter articles
+                    based on these interests.</p>
+                <a href="{% url 'interest_add' %}"
+                    class="block w-full text-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    {% if has_interests %}Manage Interests{% else %}Add Your First Interest{% endif %}
+                </a>
+            </div>
+        </div>
+
+        <!-- Step 2: Sources -->
+        <div
+            class="bg-white overflow-hidden shadow rounded-lg border {% if has_interests and not has_sources %}border-indigo-500 ring-2 ring-indigo-500 ring-opacity-50{% elif has_sources %}border-green-200{% else %}border-slate-200{% endif %}">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-slate-900">2. Add Sources</h2>
+                    {% if has_sources %}
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        Completed
+                    </span>
+                    {% else %}
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
+                        {% if has_interests %}Required{% else %}Pending{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <p class="text-slate-600 mb-6">Add RSS feeds or websites you want to monitor. We'll scrape them for
+                    relevant content.</p>
+                <a href="{% url 'source_add' %}"
+                    class="block w-full text-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white {% if has_interests %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-slate-400 cursor-not-allowed{% endif %} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    {% if has_sources %}Manage Sources{% else %}Add Your First Source{% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="mb-8 flex justify-between items-center">
+    <div>
+        <h1 class="text-3xl font-bold text-slate-900">Your Feed</h1>
+        <p class="mt-1 text-sm text-slate-500">Showing articles scoring {{ threshold }}+ from active interests</p>
+    </div>
+    <div class="flex gap-3">
+        <a href="{% url 'interest_list' %}"
+            class="inline-flex items-center px-4 py-2 border border-slate-300 shadow-sm text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Interests
+        </a>
+        <a href="{% url 'source_add' %}"
+            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Add Source
+        </a>
+    </div>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+    {% for pertinence in pertinences %}
+    <div
+        class="bg-white overflow-hidden shadow rounded-lg hover:shadow-md transition-shadow duration-300 border border-slate-100">
+        <div class="p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        Score: {{ pertinence.score }}/10
+                    </span>
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                        {{ pertinence.interest.name }}
+                    </span>
+                </div>
+                <span class="text-xs text-slate-500">{{ pertinence.article.source.slug }}</span>
+            </div>
+            <h3 class="text-lg font-medium text-slate-900 truncate" title="{{ pertinence.article.title }}">
+                <a href="{{ pertinence.article.link }}" target="_blank" class="hover:underline">
+                    {{ pertinence.article.title }}
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 line-clamp-3">
+                {{ pertinence.reason }}
+            </p>
+        </div>
+        <div class="bg-slate-50 px-5 py-3 border-t border-slate-100">
+            <div class="text-xs text-slate-500 flex justify-between">
+                <span>{{ pertinence.article.created_at|date:"M d, Y" }}</span>
+                <a href="{{ pertinence.article.link }}" target="_blank"
+                    class="text-indigo-600 hover:text-indigo-900 font-medium">Read more &rarr;</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            aria-hidden="true">
+            <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-slate-900">No articles found</h3>
+        <p class="mt-1 text-sm text-slate-500">Try lowering your threshold or adding more sources and interests.</p>
+        <div class="mt-6 flex justify-center gap-3">
+            <a href="{% url 'source_add' %}"
+                class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Add Source
+            </a>
+            <a href="{% url 'interest_list' %}"
+                class="inline-flex items-center px-4 py-2 border border-slate-300 shadow-sm text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Manage Interests
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
